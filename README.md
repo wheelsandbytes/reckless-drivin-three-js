@@ -4,9 +4,11 @@ A 3D version of *Reckless Drivin’*, Jonas Echterhoff’s driving game for the 
 the same as the original: the same ten levels, traffic, police and physics, now with a 3D view. It
 runs in a web browser.
 
+**[Play it online](https://wheelsandbytes.com/reckless-drivin-three-js/)**
+
 ![The player’s car on the road, seen from behind](docs/images/screenshot.jpg)
 
-## Play
+## Run it on your own computer
 
 You need [Git](https://git-scm.com), [Node.js](https://nodejs.org) and Python 3. There’s nothing else
 to install or build.
