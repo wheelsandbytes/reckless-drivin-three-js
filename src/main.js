@@ -68,7 +68,7 @@ function setMode(next) {
   $('#hud').hidden = next === 'menu' || next === 'loading';
   const over = next === 'over';
   $('#overlay h1').textContent = next === 'pause' ? 'Paused' : over ? 'Game over' : 'Reckless Drivin’';
-  $('#overlay-text').textContent = over ? `Score: ${G.playerScore}` : next === 'menu' ? 'three.js prototype' : '';
+  $('#overlay-text').textContent = over ? `Score: ${G.playerScore}` : next === 'menu' ? 'The 2000 Mac classic, in 3D' : '';
   $('#go').textContent = next === 'pause' ? 'Resume' : over ? 'Start over' : 'Drive';
   $('#restart').hidden = next !== 'pause';
   $('#menu-only').hidden = next === 'pause';

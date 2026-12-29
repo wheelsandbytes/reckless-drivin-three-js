@@ -1,6 +1,6 @@
 // Sprite damage (sprites.c). Copied from the 2D game without its rasterizer. The dents themselves
-// aren't drawn in 3D yet (the view uses each object's damageFlags), but making them draws random numbers that the
-// rest of the simulation depends on, so they're still made exactly as before.
+// aren't drawn in 3D, but making them draws random numbers that the rest of the simulation depends
+// on, so they're still made exactly as before.
 
 import { G } from './state.js';
 import { RanFl } from './random.js';

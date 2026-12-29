@@ -238,3 +238,17 @@ test('the terrain page shows every level and notes places', async () => {
   assert.deepEqual(errors, []);
   await close();
 });
+
+test('a boat drives on the bridge, and a level without a best time shows a dash', async () => {
+  const { page, errors, close } = await open('?level=2');
+  await page.waitForFunction(() => window.RD3D?.mode === 'menu');
+  await page.selectOption('#vehicle-select', { label: 'Trawler' });
+  await play(page);
+  const height = await page.evaluate(() => RD3D.objects.views.get(RD3D.G.playerObj).root.position.y);
+  assert.ok(height > -0.5, `the boat is at ${height} m`);
+  await page.evaluate(() => void (RD3D.G.playerObj.pos.y = RD3D.G.levelData.levelEnd + 10));
+  await page.waitForFunction(() => RD3D.G.tally && document.querySelector('#tally-time').textContent);
+  assert.equal(await page.textContent('#tally-best'), '–');
+  assert.deepEqual(errors, []);
+  await close();
+});

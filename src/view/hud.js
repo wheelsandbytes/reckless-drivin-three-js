@@ -8,6 +8,8 @@ import { takeTextFX, fxToText, kEffectTiny, kEffectAbsPos } from '../sim/textfx.
 const $ = (s) => document.querySelector(s);
 const kMph = 200 / 89.408; // the original speedometer's scale
 
+const kNoRecord = 1e6; // seconds; a level without a best time has a huge placeholder
+
 const time = (t) => {
   const s = Math.max(0, t);
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}.${Math.floor((s * 10) % 10)}`;
@@ -48,7 +50,7 @@ export class Hud {
     $('#tally').hidden = !t;
     if (t) {
       text($('#tally-time'), time(t.time));
-      text($('#tally-best'), time(t.best));
+      text($('#tally-best'), t.best < kNoRecord ? time(t.best) : '–');
       text($('#tally-left'), time(t.left));
       text($('#tally-bonus'), `${t.bonus}${t.multiplier > 1 ? ` (×${t.multiplier})` : ''}`);
     }

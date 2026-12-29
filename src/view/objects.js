@@ -98,11 +98,12 @@ export class ObjectsView {
     return out;
   }
 
-  create(o) {
+  create(G, o) {
     const { type } = o;
     const entry = vehicleFor(type.id);
-    // On bridge levels boats and waves are down on the water; everything else is on the deck.
-    const afloat = type.id === kWaves || entry?.group === 'Boats' || type.id === 212;
+    // On bridge levels boats and waves are down on the water; everything else is on the deck, and so
+    // is the player, even when driving a boat.
+    const afloat = o !== G.playerObj && (type.id === kWaves || entry?.group === 'Boats' || type.id === 212);
     if (entry) {
       const variant = entry.frames ? 0 : o.frame - type.frame;
       const model = vehicleTemplate(entry, variant).instance();
@@ -147,7 +148,7 @@ export class ObjectsView {
       }
       if (!v) {
         if (!o.frame) continue;
-        v = this.create(o);
+        v = this.create(G, o);
         this.views.set(o, v);
         this.group.add(v.root);
       }
