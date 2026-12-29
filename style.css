@@ -1,0 +1,76 @@
+:root { --ink: #fff; --panel: rgb(20 22 26 / .78); --accent: #ffcc00; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14161a; color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+b, #time, #tally td, output { font-variant-numeric: tabular-nums; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#top { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 22px; align-items: center; padding: 6px 18px; border-radius: 6px; background: var(--panel); white-space: nowrap; }
+#time { font-size: 26px; font-weight: 700; min-width: 5em; text-align: center; }
+#time.low { color: #ff6a5a; }
+#progress { position: absolute; top: 66px; left: 50%; width: 260px; margin-left: -130px; height: 4px; border-radius: 2px; background: rgb(0 0 0 / .45); overflow: hidden; }
+#progress i { display: block; height: 100%; background: var(--accent); }
+#dial { position: absolute; left: 20px; bottom: 20px; width: 168px; height: 168px; }
+#dial svg { width: 100%; height: 100%; }
+#dial circle { fill: var(--panel); }
+#dial svg > path { fill: none; stroke: #fff; stroke-width: 5; stroke-dasharray: .7 9.216; }
+#needle path { fill: #ff4a2a; }
+#speed { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font-size: 12px; }
+#speed b { display: block; font-size: 26px; line-height: 1; }
+#gear { position: absolute; right: 0; top: 0; min-width: 30px; padding: 2px 8px; border-radius: 4px; background: var(--panel); font-weight: 700; text-align: center; }
+#gear:empty { display: none; }
+#gear.reverse { background: var(--accent); color: #14161a; }
+#items { position: absolute; left: 204px; bottom: 30px; font-weight: 600; text-shadow: 0 1px 3px #000; }
+#reversing { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); padding: 4px 12px; border-radius: 4px; background: var(--accent); color: #14161a; font-weight: 600; }
+#tally { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); background: var(--panel); border-radius: 8px; padding: 18px 26px; border-spacing: 24px 4px; font-size: 18px; }
+#tally caption { font-size: 26px; font-weight: 700; padding: 8px; }
+#tally th { text-align: left; font-weight: 400; }
+#tally td { text-align: right; font-weight: 700; }
+
+#messages { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.message { position: absolute; left: 0; right: 0; top: 26%; text-align: center; font-size: clamp(30px, 6vw, 68px); font-weight: 800; color: var(--accent); text-shadow: 0 3px 0 #7a2a00, 0 5px 14px rgb(0 0 0 / .5); animation: message 2s ease-out forwards; }
+.popup { position: absolute; transform: translate(-50%, -50%); font-size: 20px; font-weight: 800; color: var(--accent); text-shadow: 0 1px 3px #000; animation: popup 1s ease-out forwards; }
+@keyframes message { 0% { transform: scale(.6); opacity: 0; } 12% { transform: scale(1); opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes popup { 60% { opacity: 1; } 100% { opacity: 0; translate: 0 -40px; } }
+@media (prefers-reduced-motion: reduce) { .message, .popup { animation: none; } }
+
+#overlay { position: fixed; inset: 0; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 12px; background: rgb(12 14 18 / .45); text-align: center; pointer-events: none; text-shadow: 0 1px 4px rgb(0 0 0 / .8); }
+#overlay > * { pointer-events: auto; margin: 0; }
+#overlay h1 { font-size: clamp(36px, 7vw, 76px); font-weight: 800; line-height: 1; }
+#overlay-text { font-size: 18px; min-height: 1.4em; }
+#overlay > * { flex-shrink: 0; }
+#buttons { display: flex; gap: 12px; }
+#buttons button { padding: 12px 36px; border: 0; border-radius: 6px; font: 700 20px system-ui, sans-serif; cursor: pointer; }
+#go { background: var(--accent); color: #14161a; }
+#restart { background: #343941; color: #fff; }
+#setup, #cheats .row { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: center; }
+#cheats { max-width: min(470px, 94vw); padding: 8px 16px; border-radius: 6px; background: var(--panel); text-shadow: none; }
+#cheats summary { cursor: pointer; font-weight: 600; }
+#cheats .row { margin: 10px 0 4px; }
+#cheats fieldset { margin: 0; padding: 0; border: 0; }
+#cheats legend { margin: 6px auto 0; padding: 0; font-weight: 600; }
+#cheats input { accent-color: var(--accent); }
+#cheats input[type=number] { width: 4em; padding: 4px 6px; font: inherit; }
+#cheats input[aria-invalid=true] { outline: 2px solid #ff6a5a; }
+#cheats-when { color: #c8ccd4; font-size: 12px; }
+#cheats-reset { padding: 4px 10px; border: 0; border-radius: 4px; background: #343941; color: #fff; font: inherit; cursor: pointer; }
+#menu-only a { color: #fff; }
+select { font: inherit; padding: 4px 8px; }
+.keys { max-width: 90vw; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+#panel { position: fixed; right: 14px; top: 14px; width: 232px; max-height: calc(100vh - 28px); overflow-y: auto; padding: 8px 12px; border-radius: 6px; background: var(--panel); }
+#panel:not([open]) { width: auto; }
+#panel summary { cursor: pointer; font-weight: 600; }
+#panel label { display: block; margin-top: 8px; }
+#panel output { float: right; }
+#panel input[type=range] { width: 100%; accent-color: var(--accent); }
+#panel .check { display: flex; gap: 6px; }
+#panel fieldset { margin: 8px 0 0; padding: 0; border: 0; }
+#panel legend { padding: 0; font-weight: 600; }
+#panel .check span { margin-left: auto; color: #c8ccd4; font-variant-numeric: tabular-nums; }
+#panel input[type=radio], #panel input[type=checkbox] { accent-color: var(--accent); }
+#cam-custom { margin: 4px 0 4px 6px; padding-left: 10px; border-left: 2px solid var(--accent); }
+#panel p { margin: 8px 0 0; font-size: 12px; color: #c8ccd4; }
+@media (max-width: 900px) { #top { left: 14px; transform: none; gap: 12px; } #progress { left: 14px; margin: 0; } }

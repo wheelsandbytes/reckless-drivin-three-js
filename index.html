@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reckless Drivin’ 3D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="messages" aria-live="polite"></div>
+
+<div id="hud" hidden>
+  <div id="top">
+    <div>Level <b id="level">1</b></div>
+    <div id="time">0:00.0</div>
+    <div>Score <b id="score">0</b></div>
+    <div>Lives <b id="lives">3</b></div>
+  </div>
+  <div id="progress" aria-hidden="true"><i></i></div>
+  <div id="dial">
+    <svg viewBox="-60 -60 120 120" aria-hidden="true">
+      <circle r="56"/>
+      <path d="M-40.7 23.5A47 47 0 1 1 40.7 23.5" pathLength="100"/>
+      <g id="needle"><path d="M0 8L-2.5 0L0 -44L2.5 0Z"/></g>
+    </svg>
+    <div id="speed"><b>0</b> mph</div>
+    <div id="gear">D</div>
+  </div>
+  <div id="items"></div>
+  <div id="reversing" hidden>Reversing: looking back past the car</div>
+  <table id="tally" hidden>
+    <caption>Level completed</caption>
+    <tr><th>Your time</th><td id="tally-time"></td></tr>
+    <tr><th>Best time</th><td id="tally-best"></td></tr>
+    <tr><th>Time left</th><td id="tally-left"></td></tr>
+    <tr><th>Time bonus</th><td id="tally-bonus"></td></tr>
+  </table>
+</div>
+
+<div id="overlay">
+  <h1>Reckless Drivin’</h1>
+  <p id="overlay-text">Loading…</p>
+  <div id="buttons">
+    <button id="go">Drive</button>
+    <button id="restart" hidden>Start over</button>
+  </div>
+  <div id="setup">
+    <label><span id="level-label">Start at</span> <select id="level-select"></select></label>
+    <label>Vehicle <select id="vehicle-select">
+      <optgroup label="Player">
+        <option value="128">Player’s car</option>
+        <option value="201">Player’s speedboat</option>
+      </optgroup>
+      <optgroup label="Cars">
+        <option value="131">Sedan</option>
+        <option value="139">Compact</option>
+        <option value="135">Hatchback</option>
+        <option value="132">Beetle</option>
+        <option value="138">Sports coupe</option>
+        <option value="133">Roadster</option>
+        <option value="130">Fifties convertible</option>
+        <option value="134">Station wagon</option>
+        <option value="136">Minivan</option>
+        <option value="137">Off-roader</option>
+        <option value="129">Pickup</option>
+      </optgroup>
+      <optgroup label="Bikes">
+        <option value="140">Motorbike</option>
+        <option value="148">Trail bike</option>
+        <option value="141">Chopper</option>
+        <option value="147">Quad bike</option>
+      </optgroup>
+      <optgroup label="Trucks">
+        <option value="142">Semi-trailer</option>
+        <option value="143">Semi tractor</option>
+        <option value="144">Box truck</option>
+        <option value="248">Tanker</option>
+        <option value="145">School bus</option>
+      </optgroup>
+      <optgroup label="Emergency">
+        <option value="156">Police car</option>
+        <option value="155">Police motorbike</option>
+        <option value="157">Police helicopter</option>
+        <option value="212">Police boat</option>
+        <option value="230">Ambulance</option>
+      </optgroup>
+      <optgroup label="Army">
+        <option value="151">Army pickup</option>
+        <option value="153">Army gun truck</option>
+        <option value="154">Army lorry</option>
+        <option value="218">Army helicopter</option>
+      </optgroup>
+      <optgroup label="Boats">
+        <option value="211">Small speedboat</option>
+        <option value="209">Wooden cruiser</option>
+        <option value="210">Motor yacht</option>
+        <option value="203">Trawler</option>
+        <option value="204">Barge</option>
+      </optgroup>
+    </select></label>
+  </div>
+  <p id="boat-note" hidden>The river level is always driven in the speedboat.</p>
+  <details id="cheats">
+    <summary>Cheats</summary>
+    <div class="row">
+      <label>Lives <input id="cheat-lives" type="number"></label>
+      <label>Mines <input id="cheat-mines" type="number"></label>
+      <label>Missiles <input id="cheat-missiles" type="number"></label>
+    </div>
+    <fieldset>
+      <legend>Always on</legend>
+      <div class="row">
+        <label><input type="checkbox" name="addon" value="32"> Turbo engine</label>
+        <label><input type="checkbox" name="addon" value="64"> Spikes</label>
+        <label><input type="checkbox" name="addon" value="16"> Police jammer</label>
+        <label><input type="checkbox" name="addon" value="8"> Add-ons lock</label>
+      </div>
+    </fieldset>
+    <div class="row"><span id="cheats-when"></span> <button id="cheats-reset">Reset all</button></div>
+  </details>
+  <p id="no-records" hidden>Best times aren’t saved for this game.</p>
+  <p id="menu-only">Review: <a href="garage/">Garage</a> · <a href="props/">Props</a> · <a href="terrain/">Terrain</a></p>
+  <p class="keys">Arrows drive · Shift kickdown · Space handbrake · Z mine · X missile · P or Esc pause</p>
+</div>
+
+<details id="panel" open>
+  <summary>Settings</summary>
+  <fieldset>
+    <legend>Camera</legend>
+    <label class="check"><input type="radio" name="cam-mode" value="original"> Original <span>90°, 60 m</span></label>
+    <label class="check"><input type="radio" name="cam-mode" value="chase"> Chase <span>18°, 6 m</span></label>
+    <label class="check"><input type="radio" name="cam-mode" value="custom"> Custom</label>
+    <div id="cam-custom" hidden>
+      <label>Tilt <output id="cam-tilt-out"></output><input id="cam-tilt" type="range" step="1"></label>
+      <label>Height <output id="cam-height-out"></output><input id="cam-height" type="range" step="0.5"></label>
+      <label class="check"><input id="cam-turn" type="checkbox"> Turn with the road</label>
+      <p>Or drag to tilt and scroll for height</p>
+    </div>
+    <label class="check"><input id="cam-speedZoom" type="checkbox"> Rise with speed</label>
+    <label class="check" id="cam-reverse-row"><input id="cam-reverseTurn" type="checkbox"> Turn round when reversing</label>
+    <p>Press C to change the camera</p>
+  </fieldset>
+  <fieldset>
+    <legend>Sound</legend>
+    <label>Police siren volume <output id="siren-out"></output><input id="siren" type="range" min="0" max="100" step="5"></label>
+  </fieldset>
+</details>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

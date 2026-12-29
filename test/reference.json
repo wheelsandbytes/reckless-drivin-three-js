@@ -1,0 +1,2996 @@
+{
+ "source": "reckless-drivin-js",
+ "commit": "29526d0d8c7f9111da54e49213399c7c47331c2c",
+ "runs": [
+  {
+   "level": 1,
+   "marks": [
+    {
+     "tick": 100,
+     "hash": "a0f4e25eb24ead5b",
+     "level": 1,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 200,
+     "hash": "43a33a611e235e04",
+     "level": 1,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 300,
+     "hash": "8e5b5318794052c0",
+     "level": 1,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 400,
+     "hash": "297a6078adf44804",
+     "level": 1,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 500,
+     "hash": "a4720cc7b12f8118",
+     "level": 1,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 600,
+     "hash": "a00be24ad092644d",
+     "level": 1,
+     "score": 500,
+     "lives": 49
+    },
+    {
+     "tick": 700,
+     "hash": "c5f41608cae63214",
+     "level": 1,
+     "score": 500,
+     "lives": 49
+    },
+    {
+     "tick": 800,
+     "hash": "fe9369715e649a12",
+     "level": 1,
+     "score": 525,
+     "lives": 49
+    },
+    {
+     "tick": 900,
+     "hash": "e1308f7a236b498b",
+     "level": 1,
+     "score": 525,
+     "lives": 48
+    },
+    {
+     "tick": 1000,
+     "hash": "0f1bd1eb1eee997e",
+     "level": 1,
+     "score": 525,
+     "lives": 48
+    },
+    {
+     "tick": 1100,
+     "hash": "a49f60a07dc7e859",
+     "level": 1,
+     "score": 525,
+     "lives": 48
+    },
+    {
+     "tick": 1200,
+     "hash": "1e4ce6c34b93066b",
+     "level": 1,
+     "score": 525,
+     "lives": 47
+    },
+    {
+     "tick": 1300,
+     "hash": "54ba507ec14fc835",
+     "level": 1,
+     "score": 525,
+     "lives": 47
+    },
+    {
+     "tick": 1400,
+     "hash": "7690d7daa557f079",
+     "level": 1,
+     "score": 525,
+     "lives": 46
+    },
+    {
+     "tick": 1500,
+     "hash": "a839ce6a4c6a15fd",
+     "level": 1,
+     "score": 525,
+     "lives": 46
+    },
+    {
+     "tick": 1600,
+     "hash": "e3cfcf6e97fa00f9",
+     "level": 1,
+     "score": 525,
+     "lives": 46
+    },
+    {
+     "tick": 1700,
+     "hash": "415e4579aa41b274",
+     "level": 1,
+     "score": 525,
+     "lives": 45
+    },
+    {
+     "tick": 1800,
+     "hash": "2b801a9c0adfac72",
+     "level": 1,
+     "score": 525,
+     "lives": 45
+    },
+    {
+     "tick": 1900,
+     "hash": "8090e35973807fea",
+     "level": 1,
+     "score": 525,
+     "lives": 45
+    },
+    {
+     "tick": 2000,
+     "hash": "be2abb64f863454d",
+     "level": 1,
+     "score": 525,
+     "lives": 45
+    },
+    {
+     "tick": 2100,
+     "hash": "7da87bda918b9adf",
+     "level": 1,
+     "score": 525,
+     "lives": 45
+    },
+    {
+     "tick": 2200,
+     "hash": "d38cf28ba7aaf917",
+     "level": 1,
+     "score": 525,
+     "lives": 45
+    },
+    {
+     "tick": 2300,
+     "hash": "a164c0956760f317",
+     "level": 1,
+     "score": 725,
+     "lives": 45
+    },
+    {
+     "tick": 2400,
+     "hash": "25906da74fc10d3a",
+     "level": 1,
+     "score": 725,
+     "lives": 45
+    },
+    {
+     "tick": 2500,
+     "hash": "bd56ad58ba372906",
+     "level": 1,
+     "score": 725,
+     "lives": 45
+    },
+    {
+     "tick": 2600,
+     "hash": "c971a4294132bcad",
+     "level": 1,
+     "score": 725,
+     "lives": 45
+    },
+    {
+     "tick": 2700,
+     "hash": "6a4dead06443c1b5",
+     "level": 1,
+     "score": 725,
+     "lives": 45
+    },
+    {
+     "tick": 2800,
+     "hash": "cb6f5691564b40c8",
+     "level": 1,
+     "score": 725,
+     "lives": 45
+    },
+    {
+     "tick": 2900,
+     "hash": "c9942107f4aeca21",
+     "level": 1,
+     "score": 778,
+     "lives": 45
+    },
+    {
+     "tick": 3000,
+     "hash": "d19b8c653a0cfcb0",
+     "level": 1,
+     "score": 945,
+     "lives": 45
+    },
+    {
+     "tick": 3100,
+     "hash": "65c9b0b3c1af0b61",
+     "level": 1,
+     "score": 1111,
+     "lives": 45
+    },
+    {
+     "tick": 3200,
+     "hash": "2dda4d1b4a5e4b1f",
+     "level": 1,
+     "score": 1278,
+     "lives": 45
+    },
+    {
+     "tick": 3300,
+     "hash": "3e2c6a5bbc3ddd77",
+     "level": 1,
+     "score": 1445,
+     "lives": 45
+    },
+    {
+     "tick": 3400,
+     "hash": "58db23ef570927e2",
+     "level": 1,
+     "score": 1611,
+     "lives": 45
+    },
+    {
+     "tick": 3500,
+     "hash": "746ec8d0856f9139",
+     "level": 1,
+     "score": 1778,
+     "lives": 45
+    },
+    {
+     "tick": 3600,
+     "hash": "b367cb75f137cd2a",
+     "level": 1,
+     "score": 1847,
+     "lives": 45
+    },
+    {
+     "tick": 3700,
+     "hash": "c1ca353b486b7948",
+     "level": 1,
+     "score": 1847,
+     "lives": 45
+    },
+    {
+     "tick": 3800,
+     "hash": "67a3169d2b056fdd",
+     "level": 2,
+     "score": 1847,
+     "lives": 45
+    },
+    {
+     "tick": 3900,
+     "hash": "970479764ff0dada",
+     "level": 2,
+     "score": 1847,
+     "lives": 45
+    },
+    {
+     "tick": 4000,
+     "hash": "ef1169d209518b02",
+     "level": 2,
+     "score": 1847,
+     "lives": 45
+    },
+    {
+     "tick": 4100,
+     "hash": "cb6f9391beeb94c1",
+     "level": 2,
+     "score": 1847,
+     "lives": 45
+    },
+    {
+     "tick": 4200,
+     "hash": "4642228f105cf3a3",
+     "level": 2,
+     "score": 1847,
+     "lives": 45
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "marks": [
+    {
+     "tick": 100,
+     "hash": "87b9297d39f5794b",
+     "level": 2,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 200,
+     "hash": "edea1d76063af6f0",
+     "level": 2,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 300,
+     "hash": "2802c83704f1307a",
+     "level": 2,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 400,
+     "hash": "88c39e7249e84f3c",
+     "level": 2,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 500,
+     "hash": "3198133aa6d80de0",
+     "level": 2,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 600,
+     "hash": "4fe08b53c49d9e11",
+     "level": 2,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 700,
+     "hash": "cf769cb2f64f4cee",
+     "level": 2,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 800,
+     "hash": "92e5c30e15e40aeb",
+     "level": 2,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 900,
+     "hash": "14feb0dd84ac7de6",
+     "level": 2,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 1000,
+     "hash": "f869df6ec0c4c111",
+     "level": 2,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 1100,
+     "hash": "6ce573792d645484",
+     "level": 2,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1200,
+     "hash": "012fce9c05c4f98f",
+     "level": 2,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1300,
+     "hash": "6ffe4f91a955d92f",
+     "level": 2,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1400,
+     "hash": "00ec17c1e1c32572",
+     "level": 2,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1500,
+     "hash": "2eb1fee2a92338a3",
+     "level": 2,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1600,
+     "hash": "587c06fa0e2061f4",
+     "level": 2,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1700,
+     "hash": "ecb5b7a759f6a5bc",
+     "level": 2,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1800,
+     "hash": "e2f06269c11eb41a",
+     "level": 2,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1900,
+     "hash": "adb279e00c89e019",
+     "level": 2,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 2000,
+     "hash": "1994e03c7121393d",
+     "level": 2,
+     "score": 200,
+     "lives": 47
+    },
+    {
+     "tick": 2100,
+     "hash": "770404123d990119",
+     "level": 2,
+     "score": 200,
+     "lives": 47
+    },
+    {
+     "tick": 2200,
+     "hash": "485fc7649ff0e79a",
+     "level": 2,
+     "score": 200,
+     "lives": 47
+    },
+    {
+     "tick": 2300,
+     "hash": "5396478f208500b3",
+     "level": 2,
+     "score": 200,
+     "lives": 47
+    },
+    {
+     "tick": 2400,
+     "hash": "369a2ef473ba9d38",
+     "level": 2,
+     "score": 200,
+     "lives": 47
+    },
+    {
+     "tick": 2500,
+     "hash": "3009e0ef4b24b94a",
+     "level": 2,
+     "score": 200,
+     "lives": 47
+    },
+    {
+     "tick": 2600,
+     "hash": "ba0e84137c1f5ea0",
+     "level": 2,
+     "score": 200,
+     "lives": 47
+    },
+    {
+     "tick": 2700,
+     "hash": "cf1f444c1ccbe890",
+     "level": 2,
+     "score": 200,
+     "lives": 47
+    },
+    {
+     "tick": 2800,
+     "hash": "b36dd0b8e4e3a360",
+     "level": 2,
+     "score": 200,
+     "lives": 47
+    },
+    {
+     "tick": 2900,
+     "hash": "0aad17c7694f9d25",
+     "level": 2,
+     "score": 233,
+     "lives": 47
+    },
+    {
+     "tick": 3000,
+     "hash": "7f73927c444a55c1",
+     "level": 2,
+     "score": 400,
+     "lives": 47
+    },
+    {
+     "tick": 3100,
+     "hash": "1202b27f1f1f643b",
+     "level": 2,
+     "score": 566,
+     "lives": 47
+    },
+    {
+     "tick": 3200,
+     "hash": "81414e73e19f11f8",
+     "level": 2,
+     "score": 733,
+     "lives": 47
+    },
+    {
+     "tick": 3300,
+     "hash": "8b233a9fabb5f591",
+     "level": 2,
+     "score": 900,
+     "lives": 47
+    },
+    {
+     "tick": 3400,
+     "hash": "592a600020710de9",
+     "level": 2,
+     "score": 1066,
+     "lives": 47
+    },
+    {
+     "tick": 3500,
+     "hash": "fe41ae9192b16a89",
+     "level": 2,
+     "score": 1233,
+     "lives": 47
+    },
+    {
+     "tick": 3600,
+     "hash": "ccb4e599fe558e9c",
+     "level": 2,
+     "score": 1320,
+     "lives": 47
+    },
+    {
+     "tick": 3700,
+     "hash": "1c53e72f1d4e2f62",
+     "level": 2,
+     "score": 1320,
+     "lives": 47
+    },
+    {
+     "tick": 3800,
+     "hash": "07283fdcdfa4764c",
+     "level": 3,
+     "score": 1320,
+     "lives": 47
+    },
+    {
+     "tick": 3900,
+     "hash": "a49609fce936a9cd",
+     "level": 3,
+     "score": 1320,
+     "lives": 47
+    },
+    {
+     "tick": 4000,
+     "hash": "6f02afc1e2eea0a4",
+     "level": 3,
+     "score": 1320,
+     "lives": 47
+    },
+    {
+     "tick": 4100,
+     "hash": "f2b580c32522f891",
+     "level": 3,
+     "score": 1320,
+     "lives": 47
+    },
+    {
+     "tick": 4200,
+     "hash": "9d29d17713ed125d",
+     "level": 3,
+     "score": 1330,
+     "lives": 46
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "marks": [
+    {
+     "tick": 100,
+     "hash": "155faa3d3a9bf556",
+     "level": 3,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 200,
+     "hash": "a43826134afc9872",
+     "level": 3,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 300,
+     "hash": "594c6478f21cf7d1",
+     "level": 3,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 400,
+     "hash": "ee6f228c9eaf3481",
+     "level": 3,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 500,
+     "hash": "32f6dcade74297b2",
+     "level": 3,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 600,
+     "hash": "e7a1a074b595f040",
+     "level": 3,
+     "score": 10,
+     "lives": 49
+    },
+    {
+     "tick": 700,
+     "hash": "88e91c4e94ecb088",
+     "level": 3,
+     "score": 40,
+     "lives": 48
+    },
+    {
+     "tick": 800,
+     "hash": "50b939508a4465e0",
+     "level": 3,
+     "score": 40,
+     "lives": 48
+    },
+    {
+     "tick": 900,
+     "hash": "9f7706abb5ee03f3",
+     "level": 3,
+     "score": 40,
+     "lives": 48
+    },
+    {
+     "tick": 1000,
+     "hash": "3afffab0050d9517",
+     "level": 3,
+     "score": 40,
+     "lives": 48
+    },
+    {
+     "tick": 1100,
+     "hash": "6c03ef53dedb46b4",
+     "level": 3,
+     "score": 40,
+     "lives": 48
+    },
+    {
+     "tick": 1200,
+     "hash": "35a89ef51a6a094b",
+     "level": 3,
+     "score": 50,
+     "lives": 48
+    },
+    {
+     "tick": 1300,
+     "hash": "14619a9822bee724",
+     "level": 3,
+     "score": 50,
+     "lives": 48
+    },
+    {
+     "tick": 1400,
+     "hash": "54bafa0a8115d1c0",
+     "level": 3,
+     "score": 50,
+     "lives": 47
+    },
+    {
+     "tick": 1500,
+     "hash": "1cd0103192badad7",
+     "level": 3,
+     "score": 50,
+     "lives": 47
+    },
+    {
+     "tick": 1600,
+     "hash": "6469fafef5a828b4",
+     "level": 3,
+     "score": 60,
+     "lives": 47
+    },
+    {
+     "tick": 1700,
+     "hash": "85791c668d33bfaa",
+     "level": 3,
+     "score": 60,
+     "lives": 47
+    },
+    {
+     "tick": 1800,
+     "hash": "eaae7ae67a0ef2ef",
+     "level": 3,
+     "score": 70,
+     "lives": 47
+    },
+    {
+     "tick": 1900,
+     "hash": "023c3576cf467fc7",
+     "level": 3,
+     "score": 70,
+     "lives": 47
+    },
+    {
+     "tick": 2000,
+     "hash": "e15f355ae093039c",
+     "level": 3,
+     "score": 70,
+     "lives": 47
+    },
+    {
+     "tick": 2100,
+     "hash": "c1b9d0bde77de1f5",
+     "level": 3,
+     "score": 70,
+     "lives": 47
+    },
+    {
+     "tick": 2200,
+     "hash": "56cbee4c59d6e2c3",
+     "level": 3,
+     "score": 70,
+     "lives": 47
+    },
+    {
+     "tick": 2300,
+     "hash": "0054d03cdcfe328f",
+     "level": 3,
+     "score": 70,
+     "lives": 47
+    },
+    {
+     "tick": 2400,
+     "hash": "f403930f7e028a87",
+     "level": 3,
+     "score": 70,
+     "lives": 47
+    },
+    {
+     "tick": 2500,
+     "hash": "bb6c762af729c8a5",
+     "level": 3,
+     "score": 215,
+     "lives": 47
+    },
+    {
+     "tick": 2600,
+     "hash": "830606464a3720d9",
+     "level": 3,
+     "score": 381,
+     "lives": 47
+    },
+    {
+     "tick": 2700,
+     "hash": "b3d28488c2b4212f",
+     "level": 3,
+     "score": 548,
+     "lives": 47
+    },
+    {
+     "tick": 2800,
+     "hash": "78499a8f58135444",
+     "level": 3,
+     "score": 714,
+     "lives": 47
+    },
+    {
+     "tick": 2900,
+     "hash": "47641e76ab85d0b4",
+     "level": 3,
+     "score": 881,
+     "lives": 47
+    },
+    {
+     "tick": 3000,
+     "hash": "bc95cba53d092214",
+     "level": 3,
+     "score": 1047,
+     "lives": 47
+    },
+    {
+     "tick": 3100,
+     "hash": "d811ad2d36e54451",
+     "level": 3,
+     "score": 1214,
+     "lives": 47
+    },
+    {
+     "tick": 3200,
+     "hash": "332426a809e0e494",
+     "level": 3,
+     "score": 1381,
+     "lives": 47
+    },
+    {
+     "tick": 3300,
+     "hash": "5dd3c38178438ae2",
+     "level": 3,
+     "score": 1547,
+     "lives": 47
+    },
+    {
+     "tick": 3400,
+     "hash": "5ec97af5a3394725",
+     "level": 3,
+     "score": 1567,
+     "lives": 47
+    },
+    {
+     "tick": 3500,
+     "hash": "9bf1be81bdc424d4",
+     "level": 3,
+     "score": 1567,
+     "lives": 47
+    },
+    {
+     "tick": 3600,
+     "hash": "ff42713f4a9290d7",
+     "level": 4,
+     "score": 4561,
+     "lives": 47
+    },
+    {
+     "tick": 3700,
+     "hash": "1185c2cc58a38e5f",
+     "level": 4,
+     "score": 4561,
+     "lives": 47
+    },
+    {
+     "tick": 3800,
+     "hash": "d4ed3be09f2a78a9",
+     "level": 4,
+     "score": 4561,
+     "lives": 46
+    },
+    {
+     "tick": 3900,
+     "hash": "2fd70c9fa0fcbae5",
+     "level": 4,
+     "score": 4561,
+     "lives": 46
+    },
+    {
+     "tick": 4000,
+     "hash": "ee8d4ba825b53ef4",
+     "level": 4,
+     "score": 4561,
+     "lives": 46
+    },
+    {
+     "tick": 4100,
+     "hash": "b28246d95b79ce43",
+     "level": 4,
+     "score": 4561,
+     "lives": 45
+    },
+    {
+     "tick": 4200,
+     "hash": "9d771ef0426cbc6e",
+     "level": 4,
+     "score": 4561,
+     "lives": 45
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "marks": [
+    {
+     "tick": 100,
+     "hash": "fc04ca812fb05e1c",
+     "level": 4,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 200,
+     "hash": "6f36c7a89b815928",
+     "level": 4,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 300,
+     "hash": "fe22b10483602b8d",
+     "level": 4,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 400,
+     "hash": "57961b4d5c03efa4",
+     "level": 4,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 500,
+     "hash": "f999868584a65368",
+     "level": 4,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 600,
+     "hash": "1c60b6ccaaa33fe7",
+     "level": 4,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 700,
+     "hash": "dc32915dd53e6fce",
+     "level": 4,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 800,
+     "hash": "bfbb6c130770f239",
+     "level": 4,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 900,
+     "hash": "7868e45527aa3ab4",
+     "level": 4,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1000,
+     "hash": "64736c3365ea9a4b",
+     "level": 4,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1100,
+     "hash": "71f270e75c72de61",
+     "level": 4,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1200,
+     "hash": "79bc65f33dbf9762",
+     "level": 4,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1300,
+     "hash": "de59a6361bf971ad",
+     "level": 4,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1400,
+     "hash": "0c5967afcc0383f5",
+     "level": 4,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1500,
+     "hash": "5a229e0304ba897d",
+     "level": 4,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1600,
+     "hash": "83e8ab436a01e81c",
+     "level": 4,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1700,
+     "hash": "5d5ecc60ee80e329",
+     "level": 4,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1800,
+     "hash": "7d2a9416afc14831",
+     "level": 4,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1900,
+     "hash": "f244e6e0b5336f19",
+     "level": 4,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 2000,
+     "hash": "01ff5a56c8f9b969",
+     "level": 4,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 2100,
+     "hash": "dd1fc3935f843d84",
+     "level": 4,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 2200,
+     "hash": "00f4164e91bdb6b9",
+     "level": 4,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 2300,
+     "hash": "4ff045a93a7ee6a2",
+     "level": 4,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 2400,
+     "hash": "9835520f5d5a815a",
+     "level": 4,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 2500,
+     "hash": "5ff40df6748e4735",
+     "level": 4,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 2600,
+     "hash": "998631e28c99cbb5",
+     "level": 4,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 2700,
+     "hash": "6332aa42488959e3",
+     "level": 4,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 2800,
+     "hash": "152cf60f0b5eb279",
+     "level": 4,
+     "score": 63,
+     "lives": 46
+    },
+    {
+     "tick": 2900,
+     "hash": "7a6b2723128cf27e",
+     "level": 4,
+     "score": 229,
+     "lives": 46
+    },
+    {
+     "tick": 3000,
+     "hash": "b53b299ac8268a6c",
+     "level": 4,
+     "score": 396,
+     "lives": 46
+    },
+    {
+     "tick": 3100,
+     "hash": "cc96d1fb293a8e5a",
+     "level": 4,
+     "score": 563,
+     "lives": 46
+    },
+    {
+     "tick": 3200,
+     "hash": "1bb0bab27f00693f",
+     "level": 4,
+     "score": 729,
+     "lives": 46
+    },
+    {
+     "tick": 3300,
+     "hash": "320c805058c1a896",
+     "level": 4,
+     "score": 896,
+     "lives": 46
+    },
+    {
+     "tick": 3400,
+     "hash": "4524c8748ac8d39b",
+     "level": 4,
+     "score": 1062,
+     "lives": 46
+    },
+    {
+     "tick": 3500,
+     "hash": "6d9834746567c460",
+     "level": 4,
+     "score": 1139,
+     "lives": 46
+    },
+    {
+     "tick": 3600,
+     "hash": "cadc9244187967e7",
+     "level": 4,
+     "score": 1139,
+     "lives": 46
+    },
+    {
+     "tick": 3700,
+     "hash": "14d9b3bd5ab88261",
+     "level": 5,
+     "score": 1139,
+     "lives": 46
+    },
+    {
+     "tick": 3800,
+     "hash": "e9d219d7d04b04f5",
+     "level": 5,
+     "score": 1139,
+     "lives": 46
+    },
+    {
+     "tick": 3900,
+     "hash": "9e1a3b2552d6be81",
+     "level": 5,
+     "score": 1139,
+     "lives": 46
+    },
+    {
+     "tick": 4000,
+     "hash": "60283b3296154f62",
+     "level": 5,
+     "score": 1139,
+     "lives": 45
+    },
+    {
+     "tick": 4100,
+     "hash": "95324b7056dad563",
+     "level": 5,
+     "score": 1139,
+     "lives": 45
+    },
+    {
+     "tick": 4200,
+     "hash": "f1840c30a68a6c97",
+     "level": 5,
+     "score": 1139,
+     "lives": 45
+    }
+   ]
+  },
+  {
+   "level": 5,
+   "marks": [
+    {
+     "tick": 100,
+     "hash": "a5a0a3bae16295b3",
+     "level": 5,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 200,
+     "hash": "e0e2e69996cce33a",
+     "level": 5,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 300,
+     "hash": "f8837a9f0e243b08",
+     "level": 5,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 400,
+     "hash": "b39c4348984c1c56",
+     "level": 5,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 500,
+     "hash": "5112a87360339269",
+     "level": 5,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 600,
+     "hash": "36b653d4e6a5d73b",
+     "level": 5,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 700,
+     "hash": "98b6654da38405d8",
+     "level": 5,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 800,
+     "hash": "9b8c118bea8b7446",
+     "level": 5,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 900,
+     "hash": "fa09aa73da2495c8",
+     "level": 5,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1000,
+     "hash": "4b692d0e946fc171",
+     "level": 5,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1100,
+     "hash": "8b49e785e810e9e8",
+     "level": 5,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1200,
+     "hash": "0c9299d76112e13c",
+     "level": 5,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1300,
+     "hash": "7b51e30ed2f3b922",
+     "level": 5,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 1400,
+     "hash": "543add8c1410962b",
+     "level": 5,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 1500,
+     "hash": "513dce3fc6c86de3",
+     "level": 5,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 1600,
+     "hash": "412608f6863c9a12",
+     "level": 5,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 1700,
+     "hash": "68d3faade0604db9",
+     "level": 5,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 1800,
+     "hash": "df36cd3cf2fa4d6e",
+     "level": 5,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 1900,
+     "hash": "5d38d37f94e30fe9",
+     "level": 5,
+     "score": 0,
+     "lives": 44
+    },
+    {
+     "tick": 2000,
+     "hash": "e3a858f10e3e5550",
+     "level": 5,
+     "score": 0,
+     "lives": 44
+    },
+    {
+     "tick": 2100,
+     "hash": "38fe335881a33a50",
+     "level": 5,
+     "score": 0,
+     "lives": 44
+    },
+    {
+     "tick": 2200,
+     "hash": "f4cbc968b0b9ae56",
+     "level": 5,
+     "score": 0,
+     "lives": 44
+    },
+    {
+     "tick": 2300,
+     "hash": "0b334d5671fb9146",
+     "level": 5,
+     "score": 0,
+     "lives": 44
+    },
+    {
+     "tick": 2400,
+     "hash": "471789a2a0663ac5",
+     "level": 5,
+     "score": 0,
+     "lives": 44
+    },
+    {
+     "tick": 2500,
+     "hash": "4695f7211e7e56a0",
+     "level": 5,
+     "score": 0,
+     "lives": 44
+    },
+    {
+     "tick": 2600,
+     "hash": "b91b2c4af700fc15",
+     "level": 5,
+     "score": 0,
+     "lives": 44
+    },
+    {
+     "tick": 2700,
+     "hash": "40a9cbe5fa51a988",
+     "level": 5,
+     "score": 25,
+     "lives": 44
+    },
+    {
+     "tick": 2800,
+     "hash": "c1240db444e5309d",
+     "level": 5,
+     "score": 191,
+     "lives": 44
+    },
+    {
+     "tick": 2900,
+     "hash": "ba73cfc1350f9447",
+     "level": 5,
+     "score": 358,
+     "lives": 44
+    },
+    {
+     "tick": 3000,
+     "hash": "47450f0568f2af88",
+     "level": 5,
+     "score": 524,
+     "lives": 44
+    },
+    {
+     "tick": 3100,
+     "hash": "131653b775efe021",
+     "level": 5,
+     "score": 691,
+     "lives": 44
+    },
+    {
+     "tick": 3200,
+     "hash": "89ac1a9449e99491",
+     "level": 5,
+     "score": 858,
+     "lives": 44
+    },
+    {
+     "tick": 3300,
+     "hash": "9c62ced99631d2a2",
+     "level": 5,
+     "score": 1024,
+     "lives": 44
+    },
+    {
+     "tick": 3400,
+     "hash": "5c84948ec0d2ff96",
+     "level": 5,
+     "score": 1191,
+     "lives": 44
+    },
+    {
+     "tick": 3500,
+     "hash": "0bf99d03ecb2d00f",
+     "level": 5,
+     "score": 1357,
+     "lives": 44
+    },
+    {
+     "tick": 3600,
+     "hash": "bde4c2a44748dba6",
+     "level": 5,
+     "score": 1452,
+     "lives": 44
+    },
+    {
+     "tick": 3700,
+     "hash": "950f1e5cb325a60d",
+     "level": 5,
+     "score": 1452,
+     "lives": 44
+    },
+    {
+     "tick": 3800,
+     "hash": "17437f75eb1f0dd9",
+     "level": 6,
+     "score": 1452,
+     "lives": 44
+    },
+    {
+     "tick": 3900,
+     "hash": "2a3ec90d384543e5",
+     "level": 6,
+     "score": 1452,
+     "lives": 44
+    },
+    {
+     "tick": 4000,
+     "hash": "c1cfdd90bf1b8af4",
+     "level": 6,
+     "score": 1452,
+     "lives": 44
+    },
+    {
+     "tick": 4100,
+     "hash": "992e1d5eeef66685",
+     "level": 6,
+     "score": 1452,
+     "lives": 43
+    },
+    {
+     "tick": 4200,
+     "hash": "aa8755cea5a87b67",
+     "level": 6,
+     "score": 1452,
+     "lives": 43
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "marks": [
+    {
+     "tick": 100,
+     "hash": "7153f11dd1c7cee6",
+     "level": 6,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 200,
+     "hash": "20c039acbd0acbf7",
+     "level": 6,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 300,
+     "hash": "72f6161ba942b240",
+     "level": 6,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 400,
+     "hash": "1cbcfa2263f1b986",
+     "level": 6,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 500,
+     "hash": "8cc70c4aacf924fc",
+     "level": 6,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 600,
+     "hash": "1bd5fba5fce480a7",
+     "level": 6,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 700,
+     "hash": "e146d446e28bbce0",
+     "level": 6,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 800,
+     "hash": "988a25e2516f807e",
+     "level": 6,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 900,
+     "hash": "75d50cea1f341f49",
+     "level": 6,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1000,
+     "hash": "aca9a4a28e8248ca",
+     "level": 6,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 1100,
+     "hash": "812499272f038337",
+     "level": 6,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1200,
+     "hash": "4e12555cabda6f2b",
+     "level": 6,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1300,
+     "hash": "cfd4216d52e513c4",
+     "level": 6,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1400,
+     "hash": "9b532bad0e563918",
+     "level": 6,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1500,
+     "hash": "ed34260e28f08cd3",
+     "level": 6,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 1600,
+     "hash": "1fc0852da25a72d7",
+     "level": 6,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 1700,
+     "hash": "1d6e658d921dc0ab",
+     "level": 6,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 1800,
+     "hash": "da6312f92ae2fc30",
+     "level": 6,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 1900,
+     "hash": "a4e857497a45fe82",
+     "level": 6,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 2000,
+     "hash": "e8eea392d9d01ad5",
+     "level": 6,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 2100,
+     "hash": "ac128f8a3a29ece1",
+     "level": 6,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 2200,
+     "hash": "50b3ab9653ad63af",
+     "level": 6,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 2300,
+     "hash": "a64f991cf7525513",
+     "level": 6,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 2400,
+     "hash": "413daa45f8f98519",
+     "level": 6,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 2500,
+     "hash": "2000efe24dd25197",
+     "level": 6,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 2600,
+     "hash": "995243c0326e6311",
+     "level": 6,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 2700,
+     "hash": "8883eab17d86e376",
+     "level": 6,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 2800,
+     "hash": "2553bcbe5c8e6937",
+     "level": 6,
+     "score": 16,
+     "lives": 45
+    },
+    {
+     "tick": 2900,
+     "hash": "ca424ef2e3441e40",
+     "level": 6,
+     "score": 183,
+     "lives": 45
+    },
+    {
+     "tick": 3000,
+     "hash": "eb93ce5218971980",
+     "level": 6,
+     "score": 350,
+     "lives": 45
+    },
+    {
+     "tick": 3100,
+     "hash": "9b3fd1c38422de7f",
+     "level": 6,
+     "score": 516,
+     "lives": 45
+    },
+    {
+     "tick": 3200,
+     "hash": "a842f63306f80cff",
+     "level": 6,
+     "score": 683,
+     "lives": 45
+    },
+    {
+     "tick": 3300,
+     "hash": "5ef315c7e71c0447",
+     "level": 6,
+     "score": 850,
+     "lives": 45
+    },
+    {
+     "tick": 3400,
+     "hash": "26abe5817bdb6458",
+     "level": 6,
+     "score": 1016,
+     "lives": 45
+    },
+    {
+     "tick": 3500,
+     "hash": "26eba7a610328ff3",
+     "level": 6,
+     "score": 1135,
+     "lives": 45
+    },
+    {
+     "tick": 3600,
+     "hash": "ef22464a715c00f5",
+     "level": 6,
+     "score": 1135,
+     "lives": 45
+    },
+    {
+     "tick": 3700,
+     "hash": "ffc216ef46451f15",
+     "level": 7,
+     "score": 1135,
+     "lives": 45
+    },
+    {
+     "tick": 3800,
+     "hash": "870f6f36997eaf6b",
+     "level": 7,
+     "score": 1135,
+     "lives": 45
+    },
+    {
+     "tick": 3900,
+     "hash": "bccfaa968250b843",
+     "level": 7,
+     "score": 1135,
+     "lives": 45
+    },
+    {
+     "tick": 4000,
+     "hash": "83e7e5f9dc074ee1",
+     "level": 7,
+     "score": 1160,
+     "lives": 45
+    },
+    {
+     "tick": 4100,
+     "hash": "62fdcc2d2e0a801f",
+     "level": 7,
+     "score": 1160,
+     "lives": 44
+    },
+    {
+     "tick": 4200,
+     "hash": "d954a742c9d70461",
+     "level": 7,
+     "score": 1160,
+     "lives": 44
+    }
+   ]
+  },
+  {
+   "level": 7,
+   "marks": [
+    {
+     "tick": 100,
+     "hash": "c6d034ca0e60f9a9",
+     "level": 7,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 200,
+     "hash": "a2da49d370cd9f89",
+     "level": 7,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 300,
+     "hash": "c0dbe86929fb8d2a",
+     "level": 7,
+     "score": 200,
+     "lives": 49
+    },
+    {
+     "tick": 400,
+     "hash": "80e255e90326193b",
+     "level": 7,
+     "score": 200,
+     "lives": 49
+    },
+    {
+     "tick": 500,
+     "hash": "75bfb402a3b23597",
+     "level": 7,
+     "score": 200,
+     "lives": 49
+    },
+    {
+     "tick": 600,
+     "hash": "bd5c5ed69288240e",
+     "level": 7,
+     "score": 225,
+     "lives": 49
+    },
+    {
+     "tick": 700,
+     "hash": "0685988275c29ee3",
+     "level": 7,
+     "score": 225,
+     "lives": 48
+    },
+    {
+     "tick": 800,
+     "hash": "d622a43377e05cc2",
+     "level": 7,
+     "score": 225,
+     "lives": 48
+    },
+    {
+     "tick": 900,
+     "hash": "d2c4e2f3fda949d8",
+     "level": 7,
+     "score": 225,
+     "lives": 48
+    },
+    {
+     "tick": 1000,
+     "hash": "f44638ea482e2e27",
+     "level": 7,
+     "score": 225,
+     "lives": 48
+    },
+    {
+     "tick": 1100,
+     "hash": "caa36b7662f7a209",
+     "level": 7,
+     "score": 225,
+     "lives": 47
+    },
+    {
+     "tick": 1200,
+     "hash": "a5e6fd0ac1db50ad",
+     "level": 7,
+     "score": 225,
+     "lives": 47
+    },
+    {
+     "tick": 1300,
+     "hash": "bca7dd911d5b4741",
+     "level": 7,
+     "score": 225,
+     "lives": 47
+    },
+    {
+     "tick": 1400,
+     "hash": "56fe5ac339c80dbc",
+     "level": 7,
+     "score": 225,
+     "lives": 46
+    },
+    {
+     "tick": 1500,
+     "hash": "1ff6d38537732dce",
+     "level": 7,
+     "score": 225,
+     "lives": 46
+    },
+    {
+     "tick": 1600,
+     "hash": "0cf01d5da84941a3",
+     "level": 7,
+     "score": 225,
+     "lives": 46
+    },
+    {
+     "tick": 1700,
+     "hash": "4787c40c068568fc",
+     "level": 7,
+     "score": 225,
+     "lives": 46
+    },
+    {
+     "tick": 1800,
+     "hash": "ec27feebd92202c9",
+     "level": 7,
+     "score": 225,
+     "lives": 46
+    },
+    {
+     "tick": 1900,
+     "hash": "226bb19a8c48a509",
+     "level": 7,
+     "score": 225,
+     "lives": 45
+    },
+    {
+     "tick": 2000,
+     "hash": "e68ae734725a5bfb",
+     "level": 7,
+     "score": 225,
+     "lives": 45
+    },
+    {
+     "tick": 2100,
+     "hash": "7526d75c8a33e30b",
+     "level": 7,
+     "score": 225,
+     "lives": 45
+    },
+    {
+     "tick": 2200,
+     "hash": "126768dc7a1bb805",
+     "level": 7,
+     "score": 225,
+     "lives": 45
+    },
+    {
+     "tick": 2300,
+     "hash": "f77d15282be7ec6b",
+     "level": 7,
+     "score": 225,
+     "lives": 45
+    },
+    {
+     "tick": 2400,
+     "hash": "29baaca25571fc21",
+     "level": 7,
+     "score": 225,
+     "lives": 45
+    },
+    {
+     "tick": 2500,
+     "hash": "dd0249e89b063312",
+     "level": 7,
+     "score": 225,
+     "lives": 45
+    },
+    {
+     "tick": 2600,
+     "hash": "b63e4561598ee15b",
+     "level": 7,
+     "score": 225,
+     "lives": 45
+    },
+    {
+     "tick": 2700,
+     "hash": "32f24a0512f62c15",
+     "level": 7,
+     "score": 225,
+     "lives": 45
+    },
+    {
+     "tick": 2800,
+     "hash": "b1c5c31869797978",
+     "level": 7,
+     "score": 310,
+     "lives": 45
+    },
+    {
+     "tick": 2900,
+     "hash": "25e7f4865c9349ea",
+     "level": 7,
+     "score": 476,
+     "lives": 45
+    },
+    {
+     "tick": 3000,
+     "hash": "451f8cbdf3558c53",
+     "level": 7,
+     "score": 643,
+     "lives": 45
+    },
+    {
+     "tick": 3100,
+     "hash": "ce4a6a2086aeea0c",
+     "level": 7,
+     "score": 809,
+     "lives": 45
+    },
+    {
+     "tick": 3200,
+     "hash": "5b0ae97b7d54e232",
+     "level": 7,
+     "score": 976,
+     "lives": 45
+    },
+    {
+     "tick": 3300,
+     "hash": "b941c3613f0dc462",
+     "level": 7,
+     "score": 1142,
+     "lives": 45
+    },
+    {
+     "tick": 3400,
+     "hash": "39eddb8c64f53273",
+     "level": 7,
+     "score": 1309,
+     "lives": 45
+    },
+    {
+     "tick": 3500,
+     "hash": "78ea1f741efeef70",
+     "level": 7,
+     "score": 1476,
+     "lives": 45
+    },
+    {
+     "tick": 3600,
+     "hash": "fa7aeb79a8e75901",
+     "level": 7,
+     "score": 1642,
+     "lives": 45
+    },
+    {
+     "tick": 3700,
+     "hash": "a96b27369aab2a4e",
+     "level": 7,
+     "score": 1666,
+     "lives": 45
+    },
+    {
+     "tick": 3800,
+     "hash": "97e159bdbf5cabeb",
+     "level": 7,
+     "score": 1666,
+     "lives": 45
+    },
+    {
+     "tick": 3900,
+     "hash": "6353b6e02b0beaaf",
+     "level": 8,
+     "score": 1666,
+     "lives": 45
+    },
+    {
+     "tick": 4000,
+     "hash": "0e79abb903f3f082",
+     "level": 8,
+     "score": 1666,
+     "lives": 45
+    },
+    {
+     "tick": 4100,
+     "hash": "e3ec682d37e3a1d0",
+     "level": 8,
+     "score": 1766,
+     "lives": 45
+    },
+    {
+     "tick": 4200,
+     "hash": "7ada6a9c67047cb1",
+     "level": 8,
+     "score": 1766,
+     "lives": 44
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "marks": [
+    {
+     "tick": 100,
+     "hash": "9e3888fd423ab6de",
+     "level": 8,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 200,
+     "hash": "a8293c0b599b7b8c",
+     "level": 8,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 300,
+     "hash": "846872a49c22c48f",
+     "level": 8,
+     "score": 100,
+     "lives": 49
+    },
+    {
+     "tick": 400,
+     "hash": "2ec8fe22f8a33f6e",
+     "level": 8,
+     "score": 100,
+     "lives": 49
+    },
+    {
+     "tick": 500,
+     "hash": "a5b70d8727035510",
+     "level": 8,
+     "score": 100,
+     "lives": 49
+    },
+    {
+     "tick": 600,
+     "hash": "da13a1d3d8d20c8f",
+     "level": 8,
+     "score": 100,
+     "lives": 48
+    },
+    {
+     "tick": 700,
+     "hash": "fb196b4b645bee53",
+     "level": 8,
+     "score": 100,
+     "lives": 48
+    },
+    {
+     "tick": 800,
+     "hash": "aad4ca3fc536c73e",
+     "level": 8,
+     "score": 100,
+     "lives": 48
+    },
+    {
+     "tick": 900,
+     "hash": "8c7188d9dc2702f2",
+     "level": 8,
+     "score": 125,
+     "lives": 47
+    },
+    {
+     "tick": 1000,
+     "hash": "70f9cee1d67470bd",
+     "level": 8,
+     "score": 125,
+     "lives": 47
+    },
+    {
+     "tick": 1100,
+     "hash": "718a9836228fa8bd",
+     "level": 8,
+     "score": 125,
+     "lives": 47
+    },
+    {
+     "tick": 1200,
+     "hash": "26b6ec3710d9eba2",
+     "level": 8,
+     "score": 125,
+     "lives": 46
+    },
+    {
+     "tick": 1300,
+     "hash": "c5bcc04d31884045",
+     "level": 8,
+     "score": 125,
+     "lives": 46
+    },
+    {
+     "tick": 1400,
+     "hash": "43852ee8d8a4cfbb",
+     "level": 8,
+     "score": 125,
+     "lives": 46
+    },
+    {
+     "tick": 1500,
+     "hash": "56c4c2b7558c9b71",
+     "level": 8,
+     "score": 125,
+     "lives": 45
+    },
+    {
+     "tick": 1600,
+     "hash": "7fe02d8acc4f2cff",
+     "level": 8,
+     "score": 125,
+     "lives": 45
+    },
+    {
+     "tick": 1700,
+     "hash": "d07d517d33ecf69b",
+     "level": 8,
+     "score": 125,
+     "lives": 45
+    },
+    {
+     "tick": 1800,
+     "hash": "5377cd4d147ff449",
+     "level": 8,
+     "score": 125,
+     "lives": 44
+    },
+    {
+     "tick": 1900,
+     "hash": "297c8c58844d4748",
+     "level": 8,
+     "score": 125,
+     "lives": 44
+    },
+    {
+     "tick": 2000,
+     "hash": "58cfdc78e652b7cc",
+     "level": 8,
+     "score": 125,
+     "lives": 44
+    },
+    {
+     "tick": 2100,
+     "hash": "51de268bde0b12da",
+     "level": 8,
+     "score": 625,
+     "lives": 43
+    },
+    {
+     "tick": 2200,
+     "hash": "d5febc8e28a40b47",
+     "level": 8,
+     "score": 825,
+     "lives": 43
+    },
+    {
+     "tick": 2300,
+     "hash": "f621cbd031db70cf",
+     "level": 8,
+     "score": 825,
+     "lives": 43
+    },
+    {
+     "tick": 2400,
+     "hash": "a4fbd63b45e48ce9",
+     "level": 8,
+     "score": 825,
+     "lives": 43
+    },
+    {
+     "tick": 2500,
+     "hash": "715182639778a04a",
+     "level": 8,
+     "score": 825,
+     "lives": 43
+    },
+    {
+     "tick": 2600,
+     "hash": "5351c16cd3bc0f82",
+     "level": 8,
+     "score": 825,
+     "lives": 43
+    },
+    {
+     "tick": 2700,
+     "hash": "cb998a9f7e2fb11f",
+     "level": 8,
+     "score": 825,
+     "lives": 43
+    },
+    {
+     "tick": 2800,
+     "hash": "5b7a91165d7ac842",
+     "level": 8,
+     "score": 825,
+     "lives": 43
+    },
+    {
+     "tick": 2900,
+     "hash": "51d17513d68f669b",
+     "level": 8,
+     "score": 955,
+     "lives": 43
+    },
+    {
+     "tick": 3000,
+     "hash": "287cec2076f8aea2",
+     "level": 8,
+     "score": 1121,
+     "lives": 43
+    },
+    {
+     "tick": 3100,
+     "hash": "264bd4f6c134935d",
+     "level": 8,
+     "score": 1288,
+     "lives": 43
+    },
+    {
+     "tick": 3200,
+     "hash": "a141012642625d8c",
+     "level": 8,
+     "score": 1454,
+     "lives": 43
+    },
+    {
+     "tick": 3300,
+     "hash": "c5cc3666a817e7cf",
+     "level": 8,
+     "score": 1621,
+     "lives": 43
+    },
+    {
+     "tick": 3400,
+     "hash": "2539c1e5df210396",
+     "level": 8,
+     "score": 1787,
+     "lives": 43
+    },
+    {
+     "tick": 3500,
+     "hash": "06fc322c9d4928b7",
+     "level": 8,
+     "score": 1954,
+     "lives": 43
+    },
+    {
+     "tick": 3600,
+     "hash": "d5a62d885a39d52d",
+     "level": 8,
+     "score": 1954,
+     "lives": 43
+    },
+    {
+     "tick": 3700,
+     "hash": "5dd72305321502d1",
+     "level": 8,
+     "score": 1954,
+     "lives": 43
+    },
+    {
+     "tick": 3800,
+     "hash": "8016ec520aeec660",
+     "level": 9,
+     "score": 1954,
+     "lives": 43
+    },
+    {
+     "tick": 3900,
+     "hash": "97b782e57cff2b16",
+     "level": 9,
+     "score": 1954,
+     "lives": 43
+    },
+    {
+     "tick": 4000,
+     "hash": "4ef52a034103abc3",
+     "level": 9,
+     "score": 1954,
+     "lives": 42
+    },
+    {
+     "tick": 4100,
+     "hash": "bb98c2ae3e0b9f67",
+     "level": 9,
+     "score": 1954,
+     "lives": 42
+    },
+    {
+     "tick": 4200,
+     "hash": "e0fed9fbde514afe",
+     "level": 9,
+     "score": 1954,
+     "lives": 42
+    }
+   ]
+  },
+  {
+   "level": 9,
+   "marks": [
+    {
+     "tick": 100,
+     "hash": "5e2f88e8bbbc8b8a",
+     "level": 9,
+     "score": 0,
+     "lives": 50
+    },
+    {
+     "tick": 200,
+     "hash": "ced445f7cc3b6c81",
+     "level": 9,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 300,
+     "hash": "3398e94c39e119a8",
+     "level": 9,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 400,
+     "hash": "eee27061b4ff7ba5",
+     "level": 9,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 500,
+     "hash": "4701e65f3ffb288f",
+     "level": 9,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 600,
+     "hash": "cf08e2a406b70a1e",
+     "level": 9,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 700,
+     "hash": "bb146a54d2714a1e",
+     "level": 9,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 800,
+     "hash": "bbc15ea8d39d93c9",
+     "level": 9,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 900,
+     "hash": "94886590838215ad",
+     "level": 9,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1000,
+     "hash": "44e439f1333d6121",
+     "level": 9,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1100,
+     "hash": "9f1e941ac80ea9bb",
+     "level": 9,
+     "score": 0,
+     "lives": 47
+    },
+    {
+     "tick": 1200,
+     "hash": "792203ea7cdc42fa",
+     "level": 9,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 1300,
+     "hash": "707d390e9ade6939",
+     "level": 9,
+     "score": 0,
+     "lives": 46
+    },
+    {
+     "tick": 1400,
+     "hash": "9c72d6030bc73152",
+     "level": 9,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 1500,
+     "hash": "f5bed911599c01ed",
+     "level": 9,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 1600,
+     "hash": "f6676664020e4b45",
+     "level": 9,
+     "score": 0,
+     "lives": 45
+    },
+    {
+     "tick": 1700,
+     "hash": "805d35876da8b5b7",
+     "level": 9,
+     "score": 0,
+     "lives": 44
+    },
+    {
+     "tick": 1800,
+     "hash": "8c826f3d146838aa",
+     "level": 9,
+     "score": 0,
+     "lives": 44
+    },
+    {
+     "tick": 1900,
+     "hash": "c63fd4cf1feb03cb",
+     "level": 9,
+     "score": 0,
+     "lives": 43
+    },
+    {
+     "tick": 2000,
+     "hash": "20e0276e14f970d0",
+     "level": 9,
+     "score": 0,
+     "lives": 43
+    },
+    {
+     "tick": 2100,
+     "hash": "45c0caf5a8485576",
+     "level": 9,
+     "score": 0,
+     "lives": 43
+    },
+    {
+     "tick": 2200,
+     "hash": "80cc0d99710482ce",
+     "level": 9,
+     "score": 0,
+     "lives": 43
+    },
+    {
+     "tick": 2300,
+     "hash": "b0209c983043c355",
+     "level": 9,
+     "score": 0,
+     "lives": 43
+    },
+    {
+     "tick": 2400,
+     "hash": "7ca4c69626215d7e",
+     "level": 9,
+     "score": 0,
+     "lives": 43
+    },
+    {
+     "tick": 2500,
+     "hash": "485ce408a97ebf70",
+     "level": 9,
+     "score": 0,
+     "lives": 43
+    },
+    {
+     "tick": 2600,
+     "hash": "4e57ff5e51521915",
+     "level": 9,
+     "score": 0,
+     "lives": 43
+    },
+    {
+     "tick": 2700,
+     "hash": "fc60f42a2e363e35",
+     "level": 9,
+     "score": 121,
+     "lives": 43
+    },
+    {
+     "tick": 2800,
+     "hash": "76669babf3c7d4d9",
+     "level": 9,
+     "score": 288,
+     "lives": 43
+    },
+    {
+     "tick": 2900,
+     "hash": "28c0f4222d975d91",
+     "level": 9,
+     "score": 455,
+     "lives": 43
+    },
+    {
+     "tick": 3000,
+     "hash": "e317cb71b8e1cdad",
+     "level": 9,
+     "score": 621,
+     "lives": 43
+    },
+    {
+     "tick": 3100,
+     "hash": "9984bbbfcb2e0f5e",
+     "level": 9,
+     "score": 788,
+     "lives": 43
+    },
+    {
+     "tick": 3200,
+     "hash": "096964fc17795ece",
+     "level": 9,
+     "score": 954,
+     "lives": 43
+    },
+    {
+     "tick": 3300,
+     "hash": "c5dd94b6329848ee",
+     "level": 9,
+     "score": 1121,
+     "lives": 43
+    },
+    {
+     "tick": 3400,
+     "hash": "1f477b6a32b8dfd4",
+     "level": 9,
+     "score": 1288,
+     "lives": 43
+    },
+    {
+     "tick": 3500,
+     "hash": "27c74c0ecc67041c",
+     "level": 9,
+     "score": 1454,
+     "lives": 43
+    },
+    {
+     "tick": 3600,
+     "hash": "102d40b49aecbd59",
+     "level": 9,
+     "score": 1462,
+     "lives": 43
+    },
+    {
+     "tick": 3700,
+     "hash": "eca0ce312942e9cc",
+     "level": 9,
+     "score": 1462,
+     "lives": 43
+    },
+    {
+     "tick": 3800,
+     "hash": "8c26a9c804f050f0",
+     "level": 10,
+     "score": 1462,
+     "lives": 43
+    },
+    {
+     "tick": 3900,
+     "hash": "3342ec218a4f2734",
+     "level": 10,
+     "score": 1462,
+     "lives": 42
+    },
+    {
+     "tick": 4000,
+     "hash": "1bd791c4c7d92fd4",
+     "level": 10,
+     "score": 1462,
+     "lives": 42
+    },
+    {
+     "tick": 4100,
+     "hash": "666d3ab9701344f7",
+     "level": 10,
+     "score": 1462,
+     "lives": 42
+    },
+    {
+     "tick": 4200,
+     "hash": "bd4c71bc3fd893d6",
+     "level": 10,
+     "score": 1462,
+     "lives": 41
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "marks": [
+    {
+     "tick": 100,
+     "hash": "7f1196714e684aef",
+     "level": 10,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 200,
+     "hash": "073efbbc01c930b2",
+     "level": 10,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 300,
+     "hash": "5e0ad8d5eca34df5",
+     "level": 10,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 400,
+     "hash": "fadc9ac158b71da2",
+     "level": 10,
+     "score": 0,
+     "lives": 49
+    },
+    {
+     "tick": 500,
+     "hash": "fe460fa124017cfa",
+     "level": 10,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 600,
+     "hash": "6a16d9d4f5e98938",
+     "level": 10,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 700,
+     "hash": "a17e3074b10d8c7d",
+     "level": 10,
+     "score": 0,
+     "lives": 48
+    },
+    {
+     "tick": 800,
+     "hash": "aee8f257849f0615",
+     "level": 10,
+     "score": 10,
+     "lives": 47
+    },
+    {
+     "tick": 900,
+     "hash": "a8387a7e72e345a7",
+     "level": 10,
+     "score": 10,
+     "lives": 47
+    },
+    {
+     "tick": 1000,
+     "hash": "021b5e75a470d5af",
+     "level": 10,
+     "score": 60,
+     "lives": 47
+    },
+    {
+     "tick": 1100,
+     "hash": "092f272f661f9f2f",
+     "level": 10,
+     "score": 80,
+     "lives": 46
+    },
+    {
+     "tick": 1200,
+     "hash": "a842f91a81bf9f8f",
+     "level": 10,
+     "score": 80,
+     "lives": 46
+    },
+    {
+     "tick": 1300,
+     "hash": "f7557e85c52cc3f7",
+     "level": 10,
+     "score": 80,
+     "lives": 46
+    },
+    {
+     "tick": 1400,
+     "hash": "31583145a7cb17ee",
+     "level": 10,
+     "score": 80,
+     "lives": 45
+    },
+    {
+     "tick": 1500,
+     "hash": "5c074f3f39c6bb16",
+     "level": 10,
+     "score": 80,
+     "lives": 45
+    },
+    {
+     "tick": 1600,
+     "hash": "99be130301f0c250",
+     "level": 10,
+     "score": 180,
+     "lives": 45
+    },
+    {
+     "tick": 1700,
+     "hash": "590b36e06ed7db6c",
+     "level": 10,
+     "score": 180,
+     "lives": 44
+    },
+    {
+     "tick": 1800,
+     "hash": "ad76334e43024c66",
+     "level": 10,
+     "score": 180,
+     "lives": 44
+    },
+    {
+     "tick": 1900,
+     "hash": "cfceb098ee7df282",
+     "level": 10,
+     "score": 180,
+     "lives": 44
+    },
+    {
+     "tick": 2000,
+     "hash": "9137d4540b1a4936",
+     "level": 10,
+     "score": 180,
+     "lives": 43
+    },
+    {
+     "tick": 2100,
+     "hash": "1a9878d72634ca7d",
+     "level": 10,
+     "score": 180,
+     "lives": 43
+    },
+    {
+     "tick": 2200,
+     "hash": "635c61463a74deb7",
+     "level": 10,
+     "score": 180,
+     "lives": 43
+    },
+    {
+     "tick": 2300,
+     "hash": "2f49a40032f74e16",
+     "level": 10,
+     "score": 180,
+     "lives": 43
+    },
+    {
+     "tick": 2400,
+     "hash": "a237413547f8f943",
+     "level": 10,
+     "score": 180,
+     "lives": 43
+    },
+    {
+     "tick": 2500,
+     "hash": "96cdc51b7cb6f1fb",
+     "level": 10,
+     "score": 180,
+     "lives": 43
+    },
+    {
+     "tick": 2600,
+     "hash": "d459bc2f396c1e91",
+     "level": 10,
+     "score": 180,
+     "lives": 43
+    },
+    {
+     "tick": 2700,
+     "hash": "a1c91d304c8402ad",
+     "level": 10,
+     "score": 180,
+     "lives": 43
+    },
+    {
+     "tick": 2800,
+     "hash": "46c5b32d26ec9c9a",
+     "level": 10,
+     "score": 338,
+     "lives": 43
+    },
+    {
+     "tick": 2900,
+     "hash": "6410bc617cb9d9f3",
+     "level": 10,
+     "score": 505,
+     "lives": 43
+    },
+    {
+     "tick": 3000,
+     "hash": "d292aa5da68fdf7e",
+     "level": 10,
+     "score": 671,
+     "lives": 43
+    },
+    {
+     "tick": 3100,
+     "hash": "08902403d33a7144",
+     "level": 10,
+     "score": 838,
+     "lives": 43
+    },
+    {
+     "tick": 3200,
+     "hash": "48b7e46fa9c65abf",
+     "level": 10,
+     "score": 1005,
+     "lives": 43
+    },
+    {
+     "tick": 3300,
+     "hash": "b008f5cd26149488",
+     "level": 10,
+     "score": 1171,
+     "lives": 43
+    },
+    {
+     "tick": 3400,
+     "hash": "0e214e233c05c50d",
+     "level": 10,
+     "score": 1338,
+     "lives": 43
+    },
+    {
+     "tick": 3500,
+     "hash": "74051256c74e5a89",
+     "level": 10,
+     "score": 1504,
+     "lives": 43
+    },
+    {
+     "tick": 3600,
+     "hash": "d58ec672da38f3d2",
+     "level": 10,
+     "score": 1671,
+     "lives": 43
+    },
+    {
+     "tick": 3700,
+     "hash": "40333dc016cb1210",
+     "level": 10,
+     "score": 1838,
+     "lives": 43
+    },
+    {
+     "tick": 3800,
+     "hash": "6904c0b4d975ca72",
+     "level": 10,
+     "score": 2004,
+     "lives": 43
+    },
+    {
+     "tick": 3900,
+     "hash": "e8ab2fbd367bb2ef",
+     "level": 10,
+     "score": 2171,
+     "lives": 43
+    },
+    {
+     "tick": 4000,
+     "hash": "1840722583a427ed",
+     "level": 10,
+     "score": 2229,
+     "lives": 43
+    },
+    {
+     "tick": 4100,
+     "hash": "beb1e668d074a9b9",
+     "level": 10,
+     "score": 2229,
+     "lives": 43
+    },
+    {
+     "tick": 4200,
+     "hash": "841fbabb3a20a280",
+     "level": 1,
+     "score": 2229,
+     "lives": 43
+    }
+   ]
+  }
+ ]
+}
