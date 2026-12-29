@@ -71,6 +71,7 @@ Pause to resume, start over, or change vehicle on the spot. The menu and the pau
 - the number of lives, mines and missiles
 - add-ons that stay on: turbo engine, wheel spikes, police jammer (police leave you alone) and
   add-ons lock
+- endless traffic: for every car that’s wrecked, a new one joins the road somewhere out of sight
 
 You can pick a starting level and a vehicle there too. The river level is always driven in the
 speedboat. **Reset all** puts everything back to normal.

@@ -164,6 +164,8 @@ export const G = {
   lCheat: false,
   customized: false, // customization panel settings differ from the defaults
   forcedAddOns: 0, // add-ons the customization panel keeps on
+  endlessTraffic: false, // cheat: new cars replace the wrecked ones
+  toReplace: [], // object types of the cars to replace
   hiRes: true, // customization panel: high-resolution graphics
   sirenVolume: 1, // customization panel: police siren volume, 0 to 1
   gameOn: false,

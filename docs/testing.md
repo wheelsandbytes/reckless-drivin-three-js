@@ -22,6 +22,8 @@ On every tick, the position, direction, height, frame, damage and type of every 
 hash, along with the score, lives, time, level, add-ons and skid marks. The hash is saved every 100
 ticks. As it builds up, one tiny difference changes every hash after it.
 
+`test/traffic.test.js` covers the endless traffic cheat, which the 2D game doesn’t have.
+
 Not covered: sound, gamepads, pausing, the choice of vehicle and other cheats.
 
 ### When it fails

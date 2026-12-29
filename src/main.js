@@ -98,6 +98,7 @@ function onCheat(changed) {
       lives: () => (G.playerLives = c.lives),
       mines: () => (G.numMines = c.mines),
       missiles: () => (G.numMissiles = c.missiles),
+      endless: () => (G.endlessTraffic = c.endless),
     };
     // The level is for starting over.
     for (const k of changed) if (now[k]) {

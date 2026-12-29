@@ -8,7 +8,7 @@ const kKey = 'rd3d-cheats';
 const kAllAddOns = kAddOnTurbo | kAddOnSpikes | kAddOnCop | kAddOnLock;
 const kNumbers = { lives: [1, 99], mines: [0, 99], missiles: [0, 99] }; // the 2D game's limits
 
-export const defaultCheats = { level: 1, car: kNormalPlayerCarID, addOns: 0, lives: 3, mines: 0, missiles: 0 };
+export const defaultCheats = { level: 1, car: kNormalPlayerCarID, addOns: 0, lives: 3, mines: 0, missiles: 0, endless: false };
 export const isChanged = (c) => Object.keys(defaultCheats).some((k) => c[k] !== defaultCheats[k]);
 
 // Missing or damaged fields come back as the defaults. cars: the vehicle IDs to choose from
@@ -20,6 +20,7 @@ export function loadCheats(storage, numLevels, cars) {
     if (whole('level', 1, numLevels)) c.level = saved.level;
     if (cars.includes(saved.car)) c.car = saved.car;
     if (Number.isInteger(saved.addOns)) c.addOns = saved.addOns & kAllAddOns;
+    if (typeof saved.endless === 'boolean') c.endless = saved.endless;
     for (const [k, [min, max]] of Object.entries(kNumbers)) if (whole(k, min, max)) c[k] = saved[k];
   } catch {
     // damaged or unavailable; use the defaults
@@ -44,6 +45,7 @@ export function initCheats(numLevels, onChange) {
       $(`#cheat-${k}`).value = c[k];
       $(`#cheat-${k}`).removeAttribute('aria-invalid');
     }
+    $('#cheat-endless').checked = c.endless;
     for (const b of boxes) b.checked = !!(settings.addOns & Number(b.value));
   };
   const change = (values) => {
@@ -81,6 +83,7 @@ export function initCheats(numLevels, onChange) {
     };
   }
   for (const b of boxes) b.onchange = () => change({ addOns: boxes.reduce((m, x) => (x.checked ? m | Number(x.value) : m), 0) });
+  $('#cheat-endless').onchange = (e) => change({ endless: e.target.checked });
   $('#cheats-reset').onclick = () => {
     change({ ...defaultCheats });
     show();

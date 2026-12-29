@@ -145,7 +145,7 @@ test('the vehicle list and cheats work while paused, and are kept', async () => 
   await play(page);
   const state = () => page.evaluate(() => {
     const { G } = RD3D;
-    return { car: G.playerObj.type.id, lives: G.playerLives, mines: G.numMines, missiles: G.numMissiles, addOns: G.playerAddOns, level: G.levelID + 1 };
+    return { car: G.playerObj.type.id, lives: G.playerLives, mines: G.numMines, missiles: G.numMissiles, addOns: G.playerAddOns, level: G.levelID + 1, endless: G.endlessTraffic };
   });
   await page.evaluate(() => (RD3D.G.numMines = 2));
   await page.keyboard.press('Escape');
@@ -165,7 +165,8 @@ test('the vehicle list and cheats work while paused, and are kept', async () => 
   await page.check('[name=addon][value="32"]');
   await page.check('[name=addon][value="64"]');
   await page.uncheck('[name=addon][value="64"]');
-  assert.deepEqual(await state(), { car: 145, lives: 9, mines: 2, missiles: 12, addOns: 32, level: 1 });
+  await page.check('#cheat-endless');
+  assert.deepEqual(await state(), { car: 145, lives: 9, mines: 2, missiles: 12, addOns: 32, level: 1, endless: true });
   assert.equal(await page.isVisible('#no-records'), true);
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => RD3D.mode === 'play');
@@ -175,12 +176,12 @@ test('the vehicle list and cheats work while paused, and are kept', async () => 
 
   await page.reload();
   await play(page);
-  assert.deepEqual(await state(), { car: 145, lives: 9, mines: 0, missiles: 12, addOns: 32, level: 3 });
+  assert.deepEqual(await state(), { car: 145, lives: 9, mines: 0, missiles: 12, addOns: 32, level: 3, endless: true });
   await page.keyboard.press('Escape');
   await page.click('#cheats-reset');
   await page.click('#restart');
   await page.waitForFunction(() => RD3D.mode === 'play' && RD3D.G.levelID === 0);
-  assert.deepEqual(await state(), { car: 128, lives: 3, mines: 0, missiles: 0, addOns: 0, level: 1 });
+  assert.deepEqual(await state(), { car: 128, lives: 3, mines: 0, missiles: 0, addOns: 0, level: 1, endless: false });
   assert.equal(await page.evaluate(() => RD3D.G.customized), false);
   assert.deepEqual(errors, []);
   await close();

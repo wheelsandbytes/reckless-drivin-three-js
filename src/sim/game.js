@@ -11,7 +11,7 @@ import { sin, cos } from './trig.js';
 import { VEC2D_Value, VEC2D_DotProduct, P2D } from './vec2d.js';
 import {
   MoveObjects, NewObject, KillObject, FireWeapon, GetUniquePos, trackPoint, newSentinel, RemoveObject, InsertObjectGroup,
-  SortObjects,
+  SortObjects, ReplaceTraffic,
 } from './objects.js';
 import { SpriteUnused } from './sprites.js';
 import { SetCarSound, SimplePlaySound, StartCarChannels, BeQuiet } from './sound.js';
@@ -46,6 +46,7 @@ export function NumLevels() {
 }
 
 export function LoadLevel() {
+  G.toReplace = [];
   G.firstObj = newSentinel();
   if (G.levelID >= NumLevels()) {
     G.gamesCompleted++;
@@ -330,7 +331,7 @@ export function ForceAddOns(addOns) {
 
 // options: level (1-10), car (object type ID) and the other cheats. Changing any is like the 2D
 // game's customization panel: no best times.
-export function StartGame({ level = 1, car = kNormalPlayerCarID, addOns = 0, lives = 3, mines = 0, missiles = 0 } = {}) {
+export function StartGame({ level = 1, car = kNormalPlayerCarID, addOns = 0, lives = 3, mines = 0, missiles = 0, endless = false } = {}) {
   if (G.playerObj) DisposeLevel();
   G.playerLives = lives;
   G.extraLives = 0;
@@ -341,7 +342,8 @@ export function StartGame({ level = 1, car = kNormalPlayerCarID, addOns = 0, liv
   G.playerScore = 0;
   G.levelID = Math.min(Math.max(level, 1), NumLevels()) - 1;
   G.playerCarID = car;
-  G.customized = level !== 1 || car !== kNormalPlayerCarID || addOns !== 0 || lives !== 3 || mines !== 0 || missiles !== 0;
+  G.customized = level !== 1 || car !== kNormalPlayerCarID || addOns !== 0 || lives !== 3 || mines !== 0 || missiles !== 0 || endless;
+  G.endlessTraffic = endless;
   G.numMissiles = missiles;
   G.numMines = mines;
   G.gameOn = true;
@@ -356,6 +358,7 @@ export function StartGame({ level = 1, car = kNormalPlayerCarID, addOns = 0, liv
 
 // One 60 Hz tick.
 export function Tick() {
+  ReplaceTraffic(); // before MoveObjects, which sorts them in
   MoveObjects();
   PlayerHandling();
   G.frameCount++;

@@ -15,7 +15,7 @@ game.
 A few things cross the line on purpose, and none of them affects a normal game:
 
 - `main.js` starts games and applies cheats, through `StartGame`, `SetPlayerCar` and `ForceAddOns` in
-  `src/sim/game.js`, and by setting the lives, mines and missiles.
+  `src/sim/game.js`, and by setting the lives, mines, missiles and endless traffic.
 - The HUD empties the queue of text messages (`takeTextFX`), which the simulation only adds to.
 - The view empties the log of hits and wrecks (`takeHits` in `src/sim/hits.js`), which works the same way.
 - Settings change the siren’s volume, and bridge levels delay the splash sound until the car lands.
@@ -166,7 +166,7 @@ messages, `src/view/settings.js` handles the camera and sound panel, and `src/vi
 the level, vehicle and cheats. The vehicle list is written by hand in `index.html`.
 
 A game counts as customized (`G.customized`) if it didn’t start with the default level, vehicle, lives,
-weapons and add-ons, or if one of them other than the level was changed while paused. Best times aren’t
+weapons, add-ons and traffic, or if one of them other than the level was changed while paused. Best times aren’t
 saved for it.
 
 ### Saved in the browser
@@ -196,6 +196,7 @@ unchanged. These aren’t:
 | `src/sim/sprites.js` | Drawing removed. Dents are still calculated, because they use up random numbers that later events depend on. |
 | `src/sim/textfx.js` | Drawing removed. Messages go into a queue for the HUD. |
 | `src/sim/objects.js`, `src/sim/objectCollision.js` | Add hits, parts thrown off and wrecks to a log for the view (`src/sim/hits.js`, which is new). |
+| `src/sim/objects.js` | Endless traffic, a cheat: `ReplaceTraffic` replaces destroyed cars. Otherwise all traffic is placed when the level loads, as in the original. |
 | `src/sim/sound.js` | Picks between variants of a sound with `Math.random`, so that sound can’t affect the game’s random numbers. Can delay the splash. |
 | `src/sim/preferences.js` | Has its own `localStorage` key. |
 

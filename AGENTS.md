@@ -11,6 +11,7 @@ npm run serve                        # http://localhost:8081 (python3); may alre
 npm install                          # only for the browser tests (Playwright)
 npm test                             # everything
 node --test test/reference.test.js   # gameplay parity; no install or browser needed
+node --test test/traffic.test.js     # endless traffic cheat; no install or browser needed
 node --test test/view.test.js        # camera, terrain, models, settings; no install or browser needed
 node --test test/browser.test.js     # real pages; needs Playwright and Google Chrome
 ```

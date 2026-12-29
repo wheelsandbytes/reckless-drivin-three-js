@@ -197,9 +197,9 @@ test('houses get level ground', () => {
 test('damaged cheats fall back to the defaults, one by one', () => {
   const cars = [128, 156];
   const get = (v) => loadCheats({ getItem: () => (typeof v === 'string' ? v : JSON.stringify(v)) }, 10, cars);
-  const good = { level: 4, car: 156, addOns: 96, lives: 9, mines: 5, missiles: 7 };
+  const good = { level: 4, car: 156, addOns: 96, lives: 9, mines: 5, missiles: 7, endless: true };
   assert.deepEqual(get(good), good);
-  for (const bad of ['null', '{', '[]', { level: 11, car: 182, lives: 0, mines: 100, missiles: 1.5, addOns: 'x' }]) assert.deepEqual(get(bad), defaultCheats);
+  for (const bad of ['null', '{', '[]', { level: 11, car: 182, lives: 0, mines: 100, missiles: 1.5, addOns: 'x', endless: 1 }]) assert.deepEqual(get(bad), defaultCheats);
   assert.deepEqual(get({ level: 99, lives: 7, addOns: 0xffff }), { ...defaultCheats, lives: 7, addOns: 120 });
 });
 

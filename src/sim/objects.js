@@ -23,6 +23,7 @@ const kPlayerDeathDelay = 2.5;
 const kMaxRotVelo = 2 * PI * 5;
 const kExpMass = 250;
 const kGravity = 50.0;
+const kOutOfSight = 3800; // units; the 3D view shows things up to 3600 away, and fog hides the last ones
 
 // Index of the road segment for world y (gRoadData+(int)(y/2)), clamped to the road.
 export function roadIndex(y) {
@@ -195,10 +196,30 @@ export function InsertObjectGroup(groupRef) {
     o.pos = u.pos;
     o.dir = u.objDir;
     o.control += u.dir;
-    if ((o.control & 0xf) === kObjectDriveUp)
-      for (o.target = 0; o.target < G.trackUp.num && G.trackUp.track[o.target].y < o.pos.y; o.target++);
-    else
-      for (o.target = 0; o.target < G.trackDown.num && G.trackDown.track[o.target].y > o.pos.y; o.target++);
+    FindTarget(o);
+  }
+}
+
+function FindTarget(o) {
+  if ((o.control & 0xf) === kObjectDriveUp)
+    for (o.target = 0; o.target < G.trackUp.num && G.trackUp.track[o.target].y < o.pos.y; o.target++);
+  else
+    for (o.target = 0; o.target < G.trackDown.num && G.trackDown.track[o.target].y > o.pos.y; o.target++);
+}
+
+// Endless traffic, which the original doesn't have: for every car that was destroyed, another of its
+// kind starts at a random place out of sight, going either way. Without the cheat this does nothing,
+// and uses no random numbers.
+export function ReplaceTraffic() {
+  for (const typeRes of G.toReplace.splice(0)) {
+    let u;
+    let tries = 0;
+    do u = GetUniquePos(0, 0, -1); while (Math.abs(u.pos.y - G.cameraObj.pos.y) < kOutOfSight && ++tries < 1000);
+    const o = NewObject(G.firstObj, typeRes);
+    o.pos = u.pos;
+    o.dir = u.objDir;
+    o.control = u.dir;
+    FindTarget(o);
   }
 }
 
@@ -267,6 +288,8 @@ export function KillObject(o) {
     G.playerScore += objType.score;
     NewTextEffect(o.pos.x, o.pos.y, kEffectExplode + kEffectTiny + kEffectAbsPos, MakeFXStringFromNumStr(objType.score));
   }
+  // Only what was driving, not what was parked
+  if (G.endlessTraffic && o !== G.playerObj && [kObjectDriveUp, kObjectDriveDown, kObjectCopControl].includes(o.control)) G.toReplace.push(objType.id);
   SpriteUnused(o.frame);
   if (objType.flags & kObjectDefaultDeath) Explosion(o.pos, o.velo, sinkEnable ? G.roadInfo.deathOffs : 0, objType.mass, true);
   if (objType.deathObj === -1) {
