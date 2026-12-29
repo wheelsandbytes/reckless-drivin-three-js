@@ -17,6 +17,7 @@ import { SpriteUnused } from './sprites.js';
 import { ObjectControl } from './objectControl.js';
 import { ObjectPhysics } from './objectPhysics.js';
 import { Input } from './input.js';
+import { LogHit } from './hits.js';
 
 const kPlayerDeathDelay = 2.5;
 const kMaxRotVelo = 2 * PI * 5;
@@ -245,7 +246,9 @@ export function CalcBackCollision(pos) {
 
 export function KillObject(o) {
   let objType = o.type;
-  const sinkEnable = CalcBackCollision(o.pos) === 2 && objType.flags2 & kObjectSink;
+  const where = CalcBackCollision(o.pos);
+  const sinkEnable = where === 2 && objType.flags2 & kObjectSink;
+  LogHit({ kind: 'kill', o, cause: where === 2 ? 'offroad' : objType.maxDamage && o.damage > objType.maxDamage * 2 ? 'crash' : 'blast' });
   if (o === G.playerObj) {
     if (!G.finishDelay && !(G.playerDeathDelay !== 0) && G.playerLives) {
       NewTextEffect(320, 240, kEffectExplode, 'OUCHeee');

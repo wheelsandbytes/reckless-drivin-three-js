@@ -34,6 +34,9 @@ function rider(k, { z = 0.25, y = 1.0, lean = 0.35, jacket, trousers = 0x1c1d22,
   }
 }
 
+const addRider = (k, options) => k.person(() => rider(k, options));
+const addCrew = (k, ...args) => k.person(() => crew(k, ...args));
+
 export function motorbike({ c, jacket, helmet, police = false, trail = false }) {
   const k = new Kit();
   const r = 0.4;
@@ -70,7 +73,7 @@ export function motorbike({ c, jacket, helmet, police = false, trail = false }) 
     k.box('sirenA', [0.09, 1.7, 1.05], [0.17, 0.16, 0.18], 0xff2020);
     k.box('sirenB', [-0.09, 1.7, 1.05], [0.17, 0.16, 0.18], 0x2a50ff);
   }
-  rider(k, { jacket, helmet, z: 0.42, y: 1.04, lean: trail ? 0.2 : 0.42, reach: 0.72 });
+  addRider(k, { jacket, helmet, z: 0.42, y: 1.04, lean: trail ? 0.2 : 0.42, reach: 0.72 });
   return k;
 }
 
@@ -95,7 +98,7 @@ export function chopper() {
   k.cyl('paint', [0, 1.12, -1.0], 0.14, 0.16, 'z', kChrome, { seg: 10 });
   k.cyl('glow', [0, 1.12, -1.09], 0.11, 0.03, 'z', kLamp, { seg: 10 });
   k.box('brake', [0, 0.86, 1.46], [0.18, 0.12, 0.05], 0xff0000);
-  rider(k, { jacket: 0x6a3b16, arms: kSkin, helmet: null, z: 0.42, y: 0.98, lean: 0.02, reach: 0.82, spread: 0.46, trousers: 0x2a3f66, vest: true });
+  addRider(k, { jacket: 0x6a3b16, arms: kSkin, helmet: null, z: 0.42, y: 0.98, lean: 0.02, reach: 0.82, spread: 0.46, trousers: 0x2a3f66, vest: true });
   return k;
 }
 
@@ -117,7 +120,7 @@ export function quadBike(c, jacket) {
   k.box('matte', [0, 1.02, 0.5], [0.4, 0.16, 0.9], kBlack);
   for (const z of [-1.2, 1.15]) for (let i = 0; i < 3; i++) k.box('matte', [0, 1.14, z + (i - 1) * 0.16], [1.2, 0.04, 0.04], 0x55585e);
   k.cyl('matte', [0, 0.62, -1.42], 0.05, 1.0, 'x', 0x55585e, { seg: 8 });
-  rider(k, { jacket, helmet: jacket, z: 0.45, y: 1.14, lean: 0.25, reach: 0.72 });
+  addRider(k, { jacket, helmet: jacket, z: 0.45, y: 1.14, lean: 0.25, reach: 0.72 });
   return k;
 }
 
@@ -192,7 +195,7 @@ export function speedboat({ c = 0x9a1fc4, c2 = 0x3420a8, scoop = true, L = 3.1, 
   k.box('matte', [0, 0.92, L * 0.42], [W * 1.5, 0.08, 1.35], 0x2a2220);
   const zs = L * 0.4;
   pair((s) => seat(k, s * 0.5, 0.94, zs, seats, 0.72));
-  crew(k, -0.5, 1.02, zs + 0.02, 0xe8e8ea);
+  addCrew(k, -0.5, 1.02, zs + 0.02, 0xe8e8ea);
   steeringWheel(k, -0.5, 1.28, zs - 0.52);
   k.box('matte', [0, 1.02, zs - 0.75], [W * 1.45, 0.26, 0.2], 0x2b2d31);
   const z = zs - 0.95;
@@ -242,8 +245,8 @@ export function woodenBoat() {
   for (const z of [0.75, 1.7]) k.bevelBox('matte', [0, 1.02, z], [1.5, 0.22, 0.44], 0.05, 0xd9a24a);
   k.quad('glass', [-0.95, 0.9, -0.12], [0.95, 0.9, -0.12], [0.8, 1.36, 0.2], [-0.8, 1.36, 0.2], 0x2c8a86);
   k.blob('matte', [0.12, 1.02, -0.85], [0.26, 0.2, 0.95], 0xf2efe6, { seg: 8, rows: 4, from: -0.4 }); // rolled sail
-  crew(k, -0.4, 1.08, 0.75, 0xc23a2a);
-  crew(k, 0.4, 1.08, 0.75, 0x2a5ac2);
+  addCrew(k, -0.4, 1.08, 0.75, 0xc23a2a);
+  addCrew(k, 0.4, 1.08, 0.75, 0x2a5ac2);
   steeringWheel(k, -0.4, 1.22, 0.3);
   k.box('matte', [0, 1.4, L - 0.15], [0.03, 0.9, 0.03], 0x7a4a10);
   k.box('matte', [0.2, 1.68, L - 0.12], [0.4, 0.26, 0.02], 0xd02020);

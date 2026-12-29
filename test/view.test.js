@@ -15,6 +15,9 @@ const { stretch, isSplit, Terrain, themes, decks } = await import('../src/view/t
 const { loadSirenVolume } = await import('../src/view/settings.js');
 const { loadCheats, defaultCheats } = await import('../src/view/cheats.js');
 const { vehicles, vehicleTemplate, vehicleFor } = await import('../src/models/vehicles.js');
+const { wreckCauses, wreckGeometry } = await import('../src/models/wreck.js');
+const { Debris } = await import('../src/view/debris.js');
+const { Group, Vector3 } = await import('three');
 const { ResourceFile } = await import('../src/sim/resources.js');
 const { Packs } = await import('../src/sim/packs.js');
 const { GameData } = await import('../src/sim/data.js');
@@ -235,7 +238,92 @@ test('sirens flash one half at a time, and stop when the car is wrecked', () => 
     was = lit.indexOf(true);
   }
   assert.equal(changes, 4, 'each half twice a second');
-  model.char();
+  model.wreck('blast', 0);
   model.setSiren(0);
   assert.ok(model.glares.every((g) => !g.flare.visible && !g.pool.visible));
+});
+
+test('every vehicle has a wreck: about as big, standing on the ground, with all its wheels accounted for', () => {
+  for (const entry of vehicles) {
+    const template = vehicleTemplate(entry);
+    const model = template.instance();
+    model.root.updateMatrixWorld(true);
+    const all = model.wheels.length;
+    for (const cause of wreckCauses) {
+      const { geometry, lost, parts } = wreckGeometry(template, cause, 0);
+      const p = geometry.attributes.position;
+      assert.ok(p.array.every(Number.isFinite), `${entry.name}, ${cause}`);
+      geometry.computeBoundingBox();
+      const { min, max } = geometry.boundingBox;
+      const length = Math.max(...Object.values(template.geometries).map((g) => (g.computeBoundingBox(), g.boundingBox.max.z))) * 2;
+      assert.ok(min.y >= 0 && max.z - min.z > length * 0.6 && max.z - min.z < length * 1.6, `${entry.name}, ${cause}`);
+      assert.ok(p.count / 3 < 25000, `${entry.name}: ${p.count / 3} triangles`);
+      assert.equal(new Set(lost).size, lost.length);
+      assert.ok(all ? lost.length >= 1 && lost.length <= Math.max(1, Math.min(4, all)) : !lost.length, `${entry.name} loses ${lost.length} of ${all} wheels`);
+      assert.ok(parts.length);
+    }
+  }
+});
+
+test('a wheel that came off earlier doesn’t come off again', () => {
+  const model = vehicleTemplate(vehicleFor(131)).instance();
+  const i = model.wheelAt(-1, -1);
+  assert.deepEqual([Math.sign(model.template.wheels[i].x), Math.sign(model.template.wheels[i].z)], [-1, -1]);
+  model.takeWheel(i);
+  assert.equal(model.wheelAt(-1, -1), -1);
+  for (let seed = 0; seed < 3; seed++) assert.ok(!wreckGeometry(model.template, 'blast', seed, [i]).lost.includes(i));
+});
+
+// Loose wheels and parts on a piece of land.
+function scattered(heightAt, water = null, velo = new Vector3(6, 0, -12)) {
+  const debris = new Debris(new Group(), null);
+  debris.terrain = { water, heightAt, theme: {} };
+  const model = vehicleTemplate(vehicleFor(131)).instance();
+  debris.scatter(model.wreck('blast', 0), model.root, velo);
+  return debris;
+}
+const run = (debris, seconds, cars = []) => {
+  for (let i = 0; i < seconds * 60; i++) debris.update(1 / 60, cars, 0);
+};
+
+test('loose wheels and parts end up lying on the ground, on hills too', () => {
+  for (const heightAt of [() => 0, (x, y) => 3 + x * 0.01 + Math.sin(y * 0.02)]) {
+    const debris = scattered(heightAt);
+    const count = debris.pieces.length;
+    run(debris, 15);
+    assert.equal(debris.pieces.length, count);
+    for (const p of debris.pieces) {
+      const flat = Math.abs(debris.axis(p, new Vector3()).dot(debris.normal(p, new Vector3())));
+      assert.ok(p.pos.toArray().every(Number.isFinite));
+      assert.equal(p.state, 'rest', `${p.key} is still in state ${p.state}`);
+      assert.ok(flat > 0.98, `${p.key} isn’t flat: ${flat.toFixed(2)}`);
+      const gap = p.pos.y - debris.reach(p) - debris.ground(p);
+      assert.ok(Math.abs(gap) < 0.05, `${p.key} is ${gap.toFixed(2)} m off the ground`);
+    }
+  }
+});
+
+test('loose pieces sink in water, and are limited in number', () => {
+  const debris = scattered(() => -9, -9);
+  run(debris, 9);
+  assert.equal(debris.pieces.length, 0);
+  const many = scattered(() => 0);
+  const model = vehicleTemplate(vehicleFor(131)).instance();
+  const came = model.wreck('blast', 0);
+  for (let i = 0; i < 30; i++) many.scatter(came, model.root, new Vector3());
+  run(many, 0.1);
+  assert.equal(many.pieces.filter((p) => !p.small).length, 60);
+  assert.equal(many.pieces.filter((p) => p.small).length, 90);
+});
+
+test('cars knock loose wheels aside', () => {
+  const debris = scattered(() => 0);
+  run(debris, 15);
+  const p = debris.pieces.find((x) => x.wheel);
+  const from = p.pos.clone();
+  const car = { o: {}, x: p.pos.x, y: 0, z: p.pos.z + 2, dir: 0, width: 1.5, length: 2.7, vx: 0, vz: -20 };
+  run(debris, 0.1, [car]);
+  assert.notEqual(p.state, 'rest');
+  run(debris, 2);
+  assert.ok(p.pos.distanceTo(from) > 2);
 });

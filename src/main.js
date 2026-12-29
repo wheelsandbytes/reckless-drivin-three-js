@@ -53,7 +53,9 @@ function buildLevel() {
   objects.clear();
   effects.clear();
   road = new RoadView(G.data, G.data.level(G.levelID), G.roadInfo, flatSpots(G));
-  objects.terrain = road.terrain;
+  objects.terrain = objects.debris.terrain = road.terrain;
+  objects.debris.wet = !!G.roadInfo.water;
+  objects.prepare(G);
   SetSplashDelay(road.terrain.theme.bridge ? kFallTime : 0);
   scene.add(road.group);
   // Distance fades into a haze between the sky and the ground's own colour.
@@ -198,6 +200,7 @@ function frame(now) {
       if (e.type === 'keydown' && (e.code === 'Enter' || e.code === 'Space' || (mode === 'pause' && (e.code === 'KeyP' || e.code === 'Escape')))) return go();
     }
     draw(1, mode === 'menu' ? dt : 0);
+    objects.prepareMore();
     return;
   }
   accumulator += dt;
@@ -234,6 +237,7 @@ async function main() {
   showBackdrop();
   draw(1, 0);
   prepareSirens();
+  prepareWrecks();
   setMode('menu');
   requestAnimationFrame((t) => {
     last = t;
@@ -248,6 +252,20 @@ function prepareSirens() {
   scene.add(car.root);
   renderer.compile(scene, camera);
   scene.remove(car.root);
+}
+
+// The same for wrecks and loose pieces: draws one of each once.
+function prepareWrecks() {
+  const car = vehicleTemplate(vehicleFor(131)).instance();
+  car.root.position.copy(chase.focus);
+  scene.add(car.root);
+  objects.debris.scatter(car.wreck('blast', 0), car.root, new THREE.Vector3());
+  objects.debris.update(kTick, [], chase.focus.z);
+  renderer.render(scene, camera);
+  scene.remove(car.root);
+  car.dispose();
+  objects.debris.clear();
+  draw(1, 0);
 }
 
 // The chosen level stands still behind the menu.

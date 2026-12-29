@@ -19,6 +19,7 @@ import {
 import { NewParticleFX } from './particlefx.js';
 import { XDistortSprite, YDistortSprite } from './sprites.js';
 import { NewObject, KillObject, Explosion } from './objects.js';
+import { LogHit } from './hits.js';
 
 const kSeperatio = 1.01;
 const kMaxCollDist = 120.0;
@@ -135,6 +136,7 @@ function MakeDebris(o, damagePos, damage, maxDamage) {
       return;
   }
   d.velo = VEC2D_Sum(o.velo, P2D(sin(d.dir) * 10, cos(d.dir) * 10));
+  LogHit({ kind: 'part', o, zone: damagePos });
 }
 
 function DamageObj(o, damage, diff) {
@@ -155,6 +157,7 @@ function DamageObj(o, damage, diff) {
   else if (damDir > -0.83) damagePos = side ? kBackRightTire : kBackLeftTire;
   else damagePos = kBackBumper;
   Explosion(damPoint, o.velo, 0, (damage / maxDamage) * 2000, false);
+  LogHit({ kind: 'hit', o, zone: damagePos, strength: damage / maxDamage, x: -diff.x, y: -diff.y });
   if (o.damageFlags & damagePos) return;
   if (damagePos === kMotor) {
     if (o.damage > maxDamage * 0.75) o.damageFlags |= damagePos;

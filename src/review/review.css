@@ -40,4 +40,5 @@ a { color: var(--accent); }
 #spots { position: absolute; left: 20px; right: 20px; bottom: 92px; display: flex; flex-wrap: wrap; gap: 6px; }
 main header { text-shadow: 0 1px 4px rgb(0 0 0 / .6); }
 main #facts { color: #d4d8e0; }
+#tools select { font: inherit; background: var(--bg); color: inherit; border: 1px solid var(--line); border-radius: 4px; }
 #tools label, #place label, #place output { padding: 5px 8px; border-radius: 4px; background: rgb(23 25 29 / .72); }

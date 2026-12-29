@@ -26,6 +26,7 @@ There is no linter or type checker.
 | Land heights, water | `src/view/terrain.js` |
 | Road, bridge, lane and skid marks | `src/view/road.js` |
 | How objects are placed and animated | `src/view/objects.js`, `src/view/falls.js` |
+| Wrecks, loose wheels and parts | `src/models/wreck.js`, `src/models/wheels.js`, `src/models/loose.js`, `src/view/debris.js` |
 | Vehicle models | `src/models/vehicles.js` (list), then `cars.js`, `trucks.js`, `others.js` beside it |
 | Props | `src/models/scenery.js` (models), `src/models/props.js` (names) |
 | HUD, settings, cheats | `index.html`, `style.css`, `src/view/hud.js`, `src/view/settings.js`, `src/view/cheats.js` |
@@ -38,7 +39,7 @@ There is no linter or type checker.
    `test/reference.json` to make it pass; [docs/testing.md](docs/testing.md#recording-it-again) says when
    that’s allowed.
 2. **The view never writes simulation state.** Don’t assign to `G`, or to an object from its list, in
-   `src/view` or `src/models`. Keep view data in the view’s own records. No test catches this.
+   `src/view` or `src/models`. Keep view data in the view’s own records. A test catches this for `ObjectsView` only.
 3. **The view never imports `src/sim/random.js`.** One extra draw changes the traffic. Use `Math.random`.
 4. **`src/sim` never imports from `src/view` or `src/models`.**
 5. **Sirens flash twice a second per colour.** Never reach three: faster flashing can trigger seizures.
@@ -56,6 +57,10 @@ There is no linter or type checker.
 - `src/sim/trig.js` uses 3.1415 for pi and a lookup table, like the original. Don’t “fix” it.
 - `src/sim` runs in Node.js for the tests. A browser API used there needs a stand-in in
   `tools/lockstep.mjs`.
+- `src/sim/hits.js` is a log for the view. The simulation must never read it, or draw random numbers for it.
+- Building a wreck takes about as long as a frame. Use ones that are ready while driving (`chooseWreck`).
+- In a model, wrap people in `k.person(...)` (wrecks are empty), and put glass over an opening in the
+  `window` part.
 - The simulation is flat. Heights exist only in the view, and the road must stay at height 0.
 - An object’s type can change while it exists (cars become wrecks). Views are kept per object; see
   `update` in `src/view/objects.js`.

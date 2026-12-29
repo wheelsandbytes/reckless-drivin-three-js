@@ -32,13 +32,16 @@ usual causes are:
 - a changed calculation in `src/sim`, even just a different order of additions
 - one random number more or fewer than before, or in a different order
 
-Undo the change that caused it. The view doesn’t run in this test, so it can’t be the cause; it also means
-that no test notices view code that changes the game’s state. Watch for that in review.
+Undo the change that caused it.
+
+A second test, “showing the objects changes nothing”, plays the same levels with `ObjectsView` running,
+which covers vehicles, wrecks and loose pieces. If only that one fails, view code has changed the game’s
+state. The camera, road, effects and HUD don’t run in it, so watch for that in review.
 
 To see one level’s results as JSON:
 
 ```sh
-node tools/run-level.mjs 3
+node tools/run-level.mjs 3          # add --view to run the objects’ view too
 ```
 
 ### Recording it again
@@ -67,6 +70,9 @@ It’s never the way to fix a failing test. In the commit message, say why it wa
 - **Models**: every vehicle builds, has one variant for each sprite, and is 0.85 to 1.2 times
   its sprite’s length (helicopters are exempt). A model that faces backwards isn’t noticed. Every kind of
   traffic in the levels has a model.
+- **Wrecks**: every vehicle has them, on the ground, about the right size, with every wheel accounted for.
+- **Loose pieces**: they end up lying flat on any land, sink in water, are limited in number, and cars
+  knock them aside.
 - **Vehicle list**: every vehicle in `index.html` exists, has an engine and has a model.
 - **Details**: spikes, wheels, and how fast sirens flash.
 - **Saved settings**: damaged values fall back to the defaults.
@@ -84,7 +90,8 @@ its own server on a free port. It covers:
 - pausing and resuming with P and Esc, starting over, and game over
 - the vehicle list and cheats while paused, and whether they’re kept
 - falling off a bridge, and driving a boat on one
-- the three review pages, and their notes
+- a pile-up of twelve wrecks within the same limit
+- the three review pages, and their notes; taking wheels off and wrecking a car in the garage
 
 They also fail if the page logs an error. They read the game’s state through `window.RD3D`, and
 the review pages’ through `window.showroom` and `window.terrainPage`.

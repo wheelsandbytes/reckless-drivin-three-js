@@ -2,7 +2,9 @@
 // original artwork as a texture. Whatever isn't listed is shown as its flat sprite.
 
 import * as THREE from 'three';
-import { Kit, ModelTemplate, addSpikes } from './kit.js';
+import { Kit, ModelTemplate, addSpikes, materials as kitMaterials } from './kit.js';
+import { looseWheel } from './wheels.js';
+import { loosePart } from './loose.js';
 import { spriteTexture } from '../view/assets.js';
 
 const kSteel = 0xaab0b8;
@@ -206,18 +208,23 @@ function chain() {
   return k;
 }
 
-function debris(w, h, d, c) {
-  const k = new Kit();
-  k.box('paint', [0, h / 2, 0], [w, h, d], c);
-  return k;
+// One of the pieces cars lose (loose.js, wheels.js), lying on the ground.
+function lying({ geometry }, lift, turn = 0) {
+  const mesh = new THREE.Mesh(geometry, kitMaterials.matte);
+  mesh.position.y = lift;
+  mesh.rotation.z = turn;
+  mesh.castShadow = mesh.receiveShadow = true;
+  const root = new THREE.Group();
+  root.add(mesh);
+  return root;
 }
 
-function tyre() {
-  const k = new Kit();
-  k.cyl('matte', [0, 0.17, 0], 0.44, 0.3, 'y', 0x1a1a1d, { seg: 14 });
-  k.cyl('matte', [0, 0.33, 0], 0.26, 0.02, 'y', 0x9a9da3, { seg: 12 });
-  return k;
-}
+const loose = {
+  1012: () => lying(looseWheel(0.44, 0.34, 'alloy'), 0.17, Math.PI / 2),
+  1014: () => lying(loosePart('bumper'), 0.08),
+  1015: () => lying(loosePart('door'), 0.09),
+};
+loose[1016] = loose[1015];
 
 function crater() {
   const k = new Kit();
@@ -279,10 +286,6 @@ const kits = {
   219: missile,
   207: wheelSpikes,
   250: chain,
-  1012: tyre,
-  1014: () => debris(2.4, 0.22, 0.25, 0x3a3d43),
-  1015: () => debris(0.12, 0.7, 1.2, 0x8f949c),
-  1016: () => debris(0.12, 0.7, 1.2, 0x8f949c),
 };
 
 // Signs stand upright on a post: type -> height of the picture in metres
@@ -476,6 +479,7 @@ export function buildScenery(data, type, frame, order) {
       return g;
     });
   }
+  if (loose[id]) return loose[id]();
   if (kits[id]) return kitTemplate(id, kits[id]).instance().root;
   return null;
 }

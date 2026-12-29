@@ -69,7 +69,7 @@ export const props = [
 
   { id: 163, name: 'Deer', group: 'Animals and debris' },
   { id: 164, name: 'Deer, hit', group: 'Animals and debris' },
-  { id: 1012, name: 'Loose tyre', group: 'Animals and debris' },
+  { id: 1012, name: 'Loose wheel', group: 'Animals and debris' },
   { id: 1014, name: 'Bumper', group: 'Animals and debris' },
   { id: 1015, name: 'Door', group: 'Animals and debris', also: [1016] },
 ];

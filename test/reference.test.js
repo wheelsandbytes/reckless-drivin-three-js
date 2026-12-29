@@ -10,11 +10,14 @@ import { fileURLToPath } from 'node:url';
 const { runs } = JSON.parse(readFileSync(new URL('./reference.json', import.meta.url)));
 const runner = fileURLToPath(new URL('../tools/run-level.mjs', import.meta.url));
 
-test('plays exactly like the 2D game', { concurrency: true }, async (t) => {
-  await Promise.all(runs.map((ref) => t.test(`level ${ref.level}`, async () => {
-    const { stdout } = await promisify(execFile)(process.execPath, [runner, String(ref.level)], { maxBuffer: 1e8 });
-    const { marks } = JSON.parse(stdout);
-    for (const [i, m] of ref.marks.entries()) assert.deepEqual(marks[i], m, `first difference by tick ${m.tick}`);
-    assert.equal(marks.length, ref.marks.length);
-  })));
-});
+const check = async (t, args) => Promise.all(runs.map((ref) => t.test(`level ${ref.level}`, async () => {
+  const { stdout } = await promisify(execFile)(process.execPath, [runner, String(ref.level), ...args], { maxBuffer: 1e8 });
+  const { marks } = JSON.parse(stdout);
+  for (const [i, m] of ref.marks.entries()) assert.deepEqual(marks[i], m, `first difference by tick ${m.tick}`);
+  assert.equal(marks.length, ref.marks.length);
+})));
+
+test('plays exactly like the 2D game', { concurrency: true }, (t) => check(t, []));
+
+// Vehicles, damage, wrecks and loose pieces only look at the simulation.
+test('showing the objects changes nothing', { concurrency: true }, (t) => check(t, ['--view']));

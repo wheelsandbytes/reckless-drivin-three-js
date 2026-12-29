@@ -4,6 +4,8 @@
 
 import * as THREE from 'three';
 import { Glare } from './glare.js';
+import { hubGeometry, looseWheel, rimColor } from './wheels.js';
+import { wreckGeometry, wreckMaterial, emberMaterial, mainColor } from './wreck.js';
 
 const kColor = new THREE.Color();
 const kSirenPeriod = 0.5;
@@ -12,6 +14,7 @@ const kSirenPeriod = 0.5;
 //   paint  glossy bodywork, chrome      matte  tyres, cloth, plastic, wood
 //   glass  windows                      glow   lamps that are always lit
 //   brake  rear lamps                   sirenA, sirenB  the two halves of a light bar
+// Glass in an opening goes into 'window', which becomes part of 'glass'; wrecks lose it.
 export const materials = {
   paint: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.36, metalness: 0.08, side: THREE.DoubleSide, flatShading: true }),
   matte: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, side: THREE.DoubleSide, flatShading: true }),
@@ -21,7 +24,6 @@ export const materials = {
   brakeOn: new THREE.MeshBasicMaterial({ color: 0xff2a1a, side: THREE.DoubleSide }),
   sirenOff: new THREE.MeshStandardMaterial({ vertexColors: true, color: 0x6a6a6a, roughness: 0.25, side: THREE.DoubleSide }),
   sirenOn: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }),
-  charred: new THREE.MeshStandardMaterial({ color: 0x1b1816, roughness: 1, side: THREE.DoubleSide, flatShading: true }),
 };
 const partMaterial = {
   paint: materials.paint, matte: materials.matte, glass: materials.glass, glow: materials.glow,
@@ -33,10 +35,20 @@ export class Kit {
     this.parts = {};
     this.wheels = []; // { x, y, z, r, w, style, steer }
     this.rotors = []; // { x, y, z, r, blades, axis }
+    this.shell = null; // where the cabin is, for wrecks
+    this.doors = null; // where the front doors are
+  }
+
+  // Whatever fn builds is a person: wrecks are empty.
+  person(fn) {
+    this.isPerson = true;
+    fn();
+    this.isPerson = false;
   }
 
   tri(part, a, b, c, color) {
     const p = (this.parts[part] ??= { pos: [], col: [] });
+    if (this.isPerson) (p.people ??= new Set()).add(p.pos.length / 9);
     p.pos.push(...a, ...b, ...c);
     kColor.set(color);
     for (let i = 0; i < 3; i++) p.col.push(kColor.r, kColor.g, kColor.b);
@@ -137,21 +149,28 @@ export class Kit {
   }
 
   geometries() {
-    return Object.fromEntries(Object.entries(this.parts).map(([name, p]) => [name, toGeometry(p)]));
+    const { window, ...parts } = this.parts;
+    if (window) {
+      const { pos = [], col = [], people } = parts.glass ?? {};
+      parts.glass = { pos: [...pos, ...window.pos], col: [...col, ...window.col], people, openFrom: pos.length / 9 };
+    }
+    return Object.fromEntries(Object.entries(parts).map(([name, p]) => [name, toGeometry(p)]));
   }
 }
 
-function toGeometry(p) {
+// userData, by triangle: people, a set; openFrom, where the glass in openings starts.
+export function toGeometry(p) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(p.col, 3));
   g.computeVertexNormals();
+  g.userData = { people: p.people, openFrom: p.openFrom ?? Infinity };
   return g;
 }
 
 const wheelCache = new Map();
 const kTreads = 6;
-const kMaxSpin = 18; // radians a second
+export const kMaxSpin = 18; // radians a second
 const kSpikes = 5;
 const kSpikeLength = 0.25;
 
@@ -174,7 +193,7 @@ function wheelGeometry(r, w, style, s) {
     k.quad('m', at(-1, y, -z), at(1, y, -z), at(1, y, z), at(-1, y, z), 0x4a4b51);
   }
   const x = s * (w / 2 + 0.004);
-  const rim = { alloy: 0xb9bec6, steel: 0x8f9499, chrome: 0xe3e7ec, truck: 0xc9ccd0, white: 0xe9e6dc, army: 0x46542f, black: 0x34363a }[style] ?? 0xb9bec6;
+  const rim = rimColor(style);
   k.cyl('m', [x, 0, 0], r * 0.64, 0.012, 'x', 0x26272b, { seg });
   if (style === 'white') k.cyl('m', [x - s * 0.003, 0, 0], r * 0.8, 0.012, 'x', 0xf1efe6, { seg });
   if (style === 'alloy' || style === 'black') {
@@ -232,6 +251,8 @@ function rotorGeometry({ r, blades, axis }) {
 export class ModelTemplate {
   constructor(kit, scale = 1) {
     this.scale = scale;
+    this.shell = kit.shell;
+    this.doors = kit.doors;
     this.geometries = kit.geometries();
     this.wheels = kit.wheels.map((w) => ({ ...w, geometry: wheelGeometry(w.r, w.w, w.style, Math.sign(w.x) || 1) }));
     this.rotors = kit.rotors.map((r) => ({ ...r, geometry: rotorGeometry(r) }));
@@ -266,7 +287,7 @@ export class ModelInstance {
       mesh.castShadow = true;
       pivot.add(mesh);
       this.root.add(pivot);
-      return { pivot, mesh, steer: w.steer, r: w.r * template.scale };
+      return { pivot, mesh, steer: w.steer, r: w.r * template.scale, gone: false };
     });
     this.rotors = template.rotors.map((r) => {
       const mesh = new THREE.Mesh(r.geometry, materials.matte);
@@ -291,6 +312,7 @@ export class ModelInstance {
   rollWheels(distance, steer = 0, dt = 1 / 60) {
     const most = kMaxSpin * dt;
     for (const w of this.wheels) {
+      if (w.gone) continue;
       w.mesh.rotation.x -= Math.max(-most, Math.min(most, distance / w.r));
       if (w.steer) w.pivot.rotation.y = -steer;
     }
@@ -312,13 +334,13 @@ export class ModelInstance {
   }
 
   setBrake(on) {
-    if (this.parts.brake && !this.isCharred) this.parts.brake.material = on ? materials.brakeOn : materials.brakeOff;
+    if (this.parts.brake) this.parts.brake.material = on ? materials.brakeOn : materials.brakeOff;
   }
 
   // time: seconds, for the flashing; null switches the lights off. The two halves take turns, each
   // flashing about twice a second: more than three can trigger seizures.
   setSiren(time) {
-    if (this.isCharred || !this.parts.sirenA || (time === null && !this.glares)) return;
+    if (this.wrecked || !this.parts.sirenA || (time === null && !this.glares)) return;
     this.glares ??= ['sirenA', 'sirenB'].map((n) => new Glare(n, this.parts[n].geometry, this.body, this.root));
     const t = time === null ? 0 : (time / kSirenPeriod) % 1;
     ['sirenA', 'sirenB'].forEach((n, i) => {
@@ -328,14 +350,74 @@ export class ModelInstance {
     });
   }
 
-  // Burnt-out wreck.
-  char() {
+  get paint() {
+    return (this.template.paint ??= mainColor(this.template.geometries.paint));
+  }
+
+  // The wheel nearest a corner that's still on (side: -1 left, 1 right; front: -1, 1 rear), or -1.
+  wheelAt(side, front) {
+    let best = -1;
+    this.template.wheels.forEach((w, i) => {
+      if (this.wheels[i].gone || (w.x && Math.sign(w.x) !== side) || Math.sign(w.z) !== front) return;
+      const b = this.template.wheels[best];
+      if (!b || Math.abs(w.x) + Math.abs(w.z) > Math.abs(b.x) + Math.abs(b.z)) best = i;
+    });
+    return best;
+  }
+
+  // Takes a wheel off, leaving its hub. Returns what it takes to show it on its own.
+  takeWheel(i) {
+    const w = this.wheels[i];
+    const t = this.template.wheels[i];
+    this.root.updateWorldMatrix(true, true);
+    const loose = this.looseWheel(i);
+    w.gone = true;
+    w.mesh.removeFromParent();
+    w.pivot.add(new THREE.Mesh(hubGeometry(t.r, t.w, Math.sign(t.x) || 1), materials.matte));
+    return loose;
+  }
+
+  looseWheel(i) {
+    const { mesh } = this.wheels[i];
+    const t = this.template.wheels[i];
+    const matrix = mesh.matrixWorld.clone();
+    // Loose wheels have their outer side at +X.
+    if (t.x < 0) matrix.multiply(new THREE.Matrix4().makeRotationY(Math.PI));
+    return { ...looseWheel(t.r, t.w, t.style), scale: this.template.scale, matrix };
+  }
+
+  // Swaps the vehicle for its wreck. cause: 'blast', 'crash' or 'offroad'; seed picks a version.
+  // Returns what came off: { wheels: [as looseWheel()], parts: [{ shape, position, scale, color }] },
+  // with positions in the vehicle's own space.
+  wreck(cause, seed) {
     this.setSiren(null);
     this.setSpikes(false);
-    this.isCharred = true;
-    this.root.traverse((o) => {
-      if (o.isMesh) o.material = materials.charred;
-    });
-    if (this.parts.glass) this.parts.glass.visible = false;
+    this.root.updateWorldMatrix(true, true);
+    const missing = this.wheels.flatMap((w, i) => (w.gone ? [i] : []));
+    const w = wreckGeometry(this.template, cause, seed, missing);
+    const wheels = w.lost.map((i) => this.looseWheel(i));
+    this.wrecked = w;
+    this.body.removeFromParent();
+    for (const { pivot } of this.wheels) pivot.removeFromParent();
+    const mesh = new THREE.Mesh(w.geometry, wreckMaterial);
+    mesh.castShadow = mesh.receiveShadow = true;
+    this.root.add(mesh);
+    this.embers = new THREE.Mesh(w.embers, emberMaterial.clone());
+    this.root.add(this.embers);
+    return { wheels, parts: w.parts };
+  }
+
+  // Embers die down, steadily: no flicker. glow: 1 to 0.
+  setEmbers(glow) {
+    if (!this.embers) return;
+    this.embers.material.opacity = glow;
+    if (glow > 0) return;
+    this.embers.removeFromParent();
+    this.dispose();
+  }
+
+  dispose() {
+    this.embers?.material.dispose();
+    this.embers = null;
   }
 }

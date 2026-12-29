@@ -17,6 +17,7 @@ A few things cross the line on purpose, and none of them affects a normal game:
 - `main.js` starts games and applies cheats, through `StartGame`, `SetPlayerCar` and `ForceAddOns` in
   `src/sim/game.js`, and by setting the lives, mines and missiles.
 - The HUD empties the queue of text messages (`takeTextFX`), which the simulation only adds to.
+- The view empties the log of hits and wrecks (`takeHits` in `src/sim/hits.js`), which works the same way.
 - Settings change the siren’s volume, and bridge levels delay the splash sound until the car lands.
 
 ## Units and axes
@@ -124,8 +125,24 @@ What’s painted on the road lies at the road’s own height. The road is pushed
 - **Fire and smoke** are the original sprites, facing the camera.
 - **Everything else** is its original sprite, flat on the ground.
 
-When something is destroyed, the simulation changes its type. The view then keeps a vehicle’s model and
-turns it black, or passes it to `src/view/falls.js` if it went into the water. Dents aren’t drawn.
+When something is destroyed, the simulation changes its type. The view then turns a vehicle’s model into
+its wreck, or passes it to `src/view/falls.js` if it went into the water. Dents aren’t drawn yet.
+
+### Wrecks and loose pieces
+
+`src/models/wreck.js` makes a wreck out of any vehicle’s model. It splits the model into small triangles
+and moves and colours them by where they are: the front is crushed, the roof comes down, the paint burns
+to rust and soot. Cars also show an engine, seats, and doors and a bonnet that are open or gone; that
+uses the `shell` and `doors` their builders note in the `Kit`. There are three ways to go (blown up,
+crashed, off the road), from the log in `src/sim/hits.js`, and three versions of each. A wreck is one
+mesh, so it’s cheaper to draw than the vehicle was. Building one takes about 10 ms, so `ObjectsView`
+prepares them when a level loads, and more of them while a menu is open.
+
+`src/view/debris.js` moves what comes off: wheels, doors, bonnets, bumpers, scraps and glass. Wheels
+bounce, roll in a curve, wobble and fall over. Vehicles knock pieces aside but don’t notice them, and at
+most 60 large and 90 small ones are kept. The simulation throws off a few parts itself (types 1012 to
+1016); the view hides those and throws the car’s own instead. The player’s car keeps its wheels until
+it’s wrecked.
 
 ### Models
 
@@ -178,6 +195,7 @@ unchanged. These aren’t:
 | `src/sim/particlefx.js` | Drawing removed. Bursts now end in the tick rather than when drawn. |
 | `src/sim/sprites.js` | Drawing removed. Dents are still calculated, because they use up random numbers that later events depend on. |
 | `src/sim/textfx.js` | Drawing removed. Messages go into a queue for the HUD. |
+| `src/sim/objects.js`, `src/sim/objectCollision.js` | Add hits, parts thrown off and wrecks to a log for the view (`src/sim/hits.js`, which is new). |
 | `src/sim/sound.js` | Picks between variants of a sound with `Math.random`, so that sound can’t affect the game’s random numbers. Can delay the splash. |
 | `src/sim/preferences.js` | Has its own `localStorage` key. |
 
@@ -196,17 +214,18 @@ high-score table and no screen for changing keys.
 | `src/sim/objectPhysics.js`, `src/sim/objectCollision.js`, `src/sim/objectControl.js` | Driving physics; collisions, damage and pickups; traffic and police AI |
 | `src/sim/input.js`, `src/sim/gamepad.js` | Keyboard and gamepad |
 | `src/sim/sound.js` | Sound |
-| `src/sim/particlefx.js`, `src/sim/textfx.js`, `src/sim/sprites.js` | Particle bursts, messages, sprite damage |
+| `src/sim/particlefx.js`, `src/sim/textfx.js`, `src/sim/sprites.js`, `src/sim/hits.js` | Particle bursts, messages, sprite damage, log of hits |
 | `src/sim/resources.js`, `src/sim/packs.js`, `src/sim/lzrw.js`, `src/sim/data.js` | Reading, decrypting, unpacking and parsing `data/resources.dat` |
 | `src/sim/preferences.js` | Preferences and best times |
 | `src/sim/random.js`, `src/sim/trig.js`, `src/sim/vec2d.js` | Random numbers and maths, matching the original’s |
 | `src/view/stage.js`, `src/view/units.js`, `src/view/assets.js` | Renderer and lights; unit conversion; loading data and making textures |
 | `src/view/camera.js`, `src/view/terrain.js`, `src/view/road.js` | Camera, land, road |
-| `src/view/objects.js`, `src/view/falls.js`, `src/view/effects.js` | Objects, falling into water, particles |
+| `src/view/objects.js`, `src/view/falls.js`, `src/view/debris.js`, `src/view/effects.js` | Objects, falling into water, loose pieces, particles |
 | `src/view/hud.js`, `src/view/settings.js`, `src/view/cheats.js` | HUD, settings panel, cheats |
 | `src/models/vehicles.js` | List of vehicles, by object type |
 | `src/models/cars.js`, `src/models/trucks.js`, `src/models/others.js` | Vehicle models |
 | `src/models/scenery.js`, `src/models/props.js` | Scenery models; names for the props page |
+| `src/models/wreck.js`, `src/models/wheels.js`, `src/models/loose.js` | Wrecks; loose wheels and hubs; other loose pieces |
 | `src/models/kit.js`, `src/models/glare.js` | Modelling tools and materials; police light glare |
 | `src/review/`, `garage/`, `props/`, `terrain/` | The review pages |
 | `vendor/three/` | three.js 0.188.0, found through the import map in each page |

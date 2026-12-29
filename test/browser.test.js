@@ -252,3 +252,54 @@ test('a boat drives on the bridge, and a level without a best time shows a dash'
   assert.deepEqual(errors, []);
   await close();
 });
+
+test('wrecks scatter their wheels, and a big pile-up stays within its budget', async () => {
+  const { page, errors, close } = await open('?level=1');
+  await play(page);
+  const r = await page.evaluate(async () => {
+    const { G, objects, renderer } = RD3D;
+    const { KillObject } = await import('/src/sim/objects.js');
+    const cars = [];
+    for (let o = G.firstObj.next; o !== G.firstObj && cars.length < 12; o = o.next) if (o !== G.playerObj && o.type.flags2 & 1024) cars.push(o);
+    cars.forEach((o, i) => Object.assign(o.pos, { x: G.playerObj.pos.x + (i % 2 ? 45 : -15), y: G.playerObj.pos.y + 130 + i * 40 }));
+    const frame = () => new Promise(requestAnimationFrame);
+    await frame();
+    await frame();
+    for (const o of cars) KillObject(o);
+    // The explosions are the original's many sprites, but only for a moment.
+    do await frame(); while ([...objects.views.values()].some((v) => v.kind === 'fire'));
+    return {
+      cars: cars.length,
+      wrecks: cars.filter((o) => objects.views.get(o)?.model?.wrecked).length,
+      wheels: objects.debris.pieces.filter((p) => p.wheel).length,
+      calls: renderer.info.render.calls,
+    };
+  });
+  assert.equal(r.wrecks, r.cars);
+  assert.ok(r.wheels >= 12, `${r.wheels} wheels`);
+  assert.ok(r.calls < 250, `${r.calls} draw calls`);
+  await page.keyboard.press('Escape');
+  await page.click('#restart');
+  await page.waitForFunction(() => RD3D.mode === 'play' && !RD3D.objects.debris.pieces.length); // a clean road
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('the garage takes wheels off and shows every kind of wreck', async () => {
+  const { page, errors, close } = await open('garage/#131', { width: 1100, height: 700 });
+  await page.waitForFunction(() => window.showroom?.frames > 1);
+  for (let i = 1; i <= 4; i++) {
+    await page.click('#wheel-off');
+    assert.equal(await page.evaluate(() => showroom.debris.pieces.length), i);
+  }
+  await page.click('#wheel-off');
+  assert.equal(await page.evaluate(() => showroom.debris.pieces.length), 0, 'they’re back on');
+  for (const cause of ['blast', 'crash', 'offroad']) {
+    await page.selectOption('#wreck', cause);
+    assert.ok(await page.evaluate(() => showroom.shown.model.wrecked && showroom.debris.pieces.some((p) => p.wheel)), cause);
+  }
+  await page.selectOption('#wreck', '');
+  assert.ok(await page.evaluate(() => !showroom.shown.model.wrecked));
+  assert.deepEqual(errors, []);
+  await close();
+});

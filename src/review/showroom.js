@@ -4,6 +4,8 @@
 import * as THREE from 'three';
 import { createRenderer, createEnvironment, addLights } from '../view/stage.js';
 import { loadGameData, toRGBA } from '../view/assets.js';
+import { Debris } from '../view/debris.js';
+import { kWreckSeeds } from '../models/wreck.js';
 import { $, buildPage, Review, dragToTurn, onArrowKeys, fitCanvas, failed } from './layout.js';
 
 // entries(data): [{ id, name, group, variants: [{ label, frame }] }]
@@ -26,7 +28,9 @@ export async function startShowroom({ title, storageKey, entries, build, vehicle
         <label${vehicleTools ? '' : ' hidden'}><input type="checkbox" id="roll"> Wheels turning</label>
         <label${vehicleTools ? '' : ' hidden'}><input type="checkbox" id="spikes"> Spikes</label>
         <label><input type="checkbox" id="box"> Collision box</label>
-        <label${vehicleTools ? '' : ' hidden'}><input type="checkbox" id="wreck"> Wreck</label>
+        <label${vehicleTools ? '' : ' hidden'}>Wreck <select id="wreck"><option value="">None</option><option value="blast">Blown up</option><option value="crash">Crashed</option><option value="offroad">Off the road</option></select></label>
+        <button id="again" hidden>Wreck it again</button>
+        <button id="wheel-off"${vehicleTools ? '' : ' hidden'}>Take a wheel off</button>
       </div>`,
   });
 
@@ -48,6 +52,12 @@ export async function startShowroom({ title, storageKey, entries, build, vehicle
   grid.renderOrder = -1;
   grid.material.depthWrite = false;
   scene.add(grid);
+
+  // Loose wheels and parts fall onto the floor.
+  const debris = new Debris(scene, null);
+  debris.terrain = { water: null, heightAt: () => 0 };
+  let seed = 0;
+  let wreckTime = 0;
 
   const view = { yaw: 0.65, pitch: 0.42, dist: 12, targetY: 1, turn: true };
   let data = null;
@@ -71,16 +81,37 @@ export async function startShowroom({ title, storageKey, entries, build, vehicle
 
   function applyOptions() {
     box.visible = $('#box').checked;
-    if ($('#wreck').checked) shown.model?.char();
+    if (shown.model?.wrecked) return;
     shown.model?.setBrake($('#lights').checked);
-    shown.model?.setSpikes($('#spikes').checked && !$('#wreck').checked);
+    shown.model?.setSpikes($('#spikes').checked);
+  }
+
+  function wreck() {
+    const cause = $('#wreck').value;
+    $('#again').hidden = !cause;
+    if (!cause || !shown.model) return;
+    debris.scatter(shown.model.wreck(cause, seed++ % kWreckSeeds), shown.root, new THREE.Vector3(), { force: 0.8 });
+    wreckTime = 0;
+  }
+
+  function wheelOff() {
+    const { model } = shown;
+    if (model.wrecked) return;
+    const i = model.wheels.findIndex((w) => !w.gone);
+    if (i < 0) return show(index, variant); // puts them back
+    const side = Math.sign(model.template.wheels[i].x) || 1;
+    debris.addWheel(model.takeWheel(i), new THREE.Vector3(side * 2.4, 1.5, -1.5));
   }
 
   function show(i, v = 0) {
     index = (i + list.length) % list.length;
     const entry = list[index];
     variant = (v + entry.variants.length) % entry.variants.length;
-    if (shown) scene.remove(shown.root, box);
+    if (shown) {
+      scene.remove(shown.root, box);
+      shown.model?.dispose();
+    }
+    debris.clear();
     shown = build(data, entry, variant);
     scene.add(shown.root);
     const type = data.objectType(entry.id);
@@ -102,6 +133,7 @@ export async function startShowroom({ title, storageKey, entries, build, vehicle
       return b;
     }) : []));
     applyOptions();
+    wreck();
     review.show(index);
     history.replaceState(null, '', `#${entry.id}${variant ? `/${variant}` : ''}`);
   }
@@ -114,7 +146,8 @@ export async function startShowroom({ title, storageKey, entries, build, vehicle
   };
   $('#turn').onchange = (e) => (view.turn = e.target.checked);
   $('#lights').onchange = $('#spikes').onchange = $('#box').onchange = applyOptions;
-  $('#wreck').onchange = () => show(index, variant);
+  $('#wreck').onchange = $('#again').onclick = () => show(index, variant);
+  $('#wheel-off').onclick = wheelOff;
   dragToTurn(canvas, {
     onTurn(dx, dy) {
       turning(false);
@@ -138,12 +171,14 @@ export async function startShowroom({ title, storageKey, entries, build, vehicle
     shown.model?.spinRotors(dt * 14);
     shown.model?.setSiren($('#lights').checked ? now / 1000 : null);
     if ($('#roll').checked) shown.model?.rollWheels(dt * 4, 0, dt);
+    debris.update(dt, [], 0);
+    if (shown.model?.wrecked) shown.model.setEmbers(Math.max(0, 1 - (wreckTime += dt) / 11) ** 1.5);
     renderer.render(scene, camera);
     window.showroom.frames++;
     requestAnimationFrame(frame);
   }
 
-  window.showroom = { show, view, frames: 0, scene, get list() { return list; } }; // for tests
+  window.showroom = { show, view, frames: 0, scene, debris, get shown() { return shown; }, get list() { return list; } }; // for tests
   try {
     ({ data } = await loadGameData());
     list = entries(data);

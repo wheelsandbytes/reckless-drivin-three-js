@@ -21,6 +21,20 @@ const ring = (z, w, y, y0 = 0.34, crown = 0.86) => {
   return [...right, ...right.map(([x, h]) => [-x, h]).reverse()].map(([x, h]) => [x, h, z]);
 };
 
+// A four-cornered face (as in Kit.panel) with openings from v0 to v1, at each [from, to] of holes.
+function frame(k, corners, holes, v0, v1, color) {
+  const strip = (u0, u1, a, b) => u1 > u0 && k.panel('paint', corners, [u0, u1, a, b], color, 0);
+  if (!holes.length) return strip(0, 1, 0, 1);
+  strip(0, 1, 0, v0);
+  strip(0, 1, v1, 1);
+  let u = 0;
+  for (const [from, to] of [...holes].sort((a, b) => a[0] - b[0])) {
+    strip(u, from, v0, v1);
+    u = to;
+  }
+  strip(u, 1, v0, v1);
+}
+
 // The cabin: base and roof rectangles joined by painted pillars, with glass set into each side.
 //   zf, zr: base front and rear; tf, tr: roof front and rear; y0, y1: heights; w0, w1: half widths
 //   side: window divisions along the side, as [from, to] pairs in 0..1
@@ -29,13 +43,19 @@ export function cabin(k, { zf, zr, tf, tr, y0, y1, w0, w1, color, roof = color, 
   const ym = y1 - 0.07;
   const t = [[w1, ym, tf], [w1, ym, tr], [-w1, ym, tr], [-w1, ym, tf]];
   const c = [[w1 * 0.9, y1, tf + 0.12], [w1 * 0.9, y1, tr - 0.12], [-w1 * 0.9, y1, tr - 0.12], [-w1 * 0.9, y1, tf + 0.12]];
-  k.loft('paint', [b, t], color, { caps: false });
   k.loft('paint', [t, c], roof);
   k.midZ = (zf + zr) / 2;
-  if (front) k.panel('glass', [b[3], b[0], t[0], t[3]], [0.06, 0.94, 0.08, 0.95], glass);
-  if (rear) k.panel('glass', [b[2], b[1], t[1], t[2]], [0.08, 0.92, 0.12, 0.92], glass);
-  for (const [i, j] of [[0, 1], [3, 2]]) for (const [u0, u1] of side) k.panel('glass', [b[i], b[j], t[j], t[i]], [u0, u1, 0.1, 0.92], glass);
+  // Each side is a frame around its windows, so that wrecks can be looked into.
+  const wall = (corners, windows, v0, v1) => {
+    // The openings are a little smaller than the glass, or there'd be a gap around it.
+    frame(k, corners, windows.map(([a, b]) => [a + 0.015, b - 0.015]), v0 + 0.02, v1 - 0.02, color);
+    for (const [u0, u1] of windows) k.panel('window', corners, [u0, u1, v0, v1], glass);
+  };
+  wall([b[3], b[0], t[0], t[3]], front ? [[0.06, 0.94]] : [], 0.08, 0.95);
+  wall([b[2], b[1], t[1], t[2]], rear ? [[0.08, 0.92]] : [], 0.12, 0.92);
+  for (const [i, j] of [[0, 1], [3, 2]]) wall([b[i], b[j], t[j], t[i]], side, 0.1, 0.92);
   k.midZ = 0;
+  k.shell = { zf, zr, tf, tr, y0, y1, w0, w1 };
 }
 
 const pair = (fn) => [-1, 1].forEach(fn);
@@ -86,6 +106,7 @@ function grille(k, L, { w = 1, y = 0.72, h = 0.2, bars = 3, chrome = true, z = 0
 
 // Door seams, handles, mirrors and sills. doors: z positions of the seams.
 function sides(k, W, { doors, y0 = 0.42, y1 = 0.92, handles = [], mirrorZ, mirrorY = 1.08, color, mirrorX = W * 0.98, sill = true, moulding }) {
+  if (doors.length > 1) k.doors = { z0: doors[0], z1: doors[1], y0, y1, w: W };
   pair((s) => {
     for (const z of doors) k.box('matte', [s * (W - 0.005), (y0 + y1) / 2, z], [0.03, y1 - y0, 0.022], 0x101114);
     for (const z of handles) k.box('paint', [s * (W + 0.01), y1 - 0.1, z], [0.05, 0.045, 0.2], kChrome);
@@ -268,7 +289,8 @@ export function beetle(c) {
     pair((s) => k.box('paint', [s * 0.6, 0.5, e * (L + 0.14)], [0.08, 0.26, 0.08], kChrome));
   }
   k.box('matte', [0, 0.62, L + 0.03], [0.5, 0.15, 0.02], 0xf6d94a);
-  k.axles(1.5, [-1.5, 1.45], 0.44, { w: 0.28, style: 'white' });
+  k.axles(1.6, [-1.5, 1.45], 0.44, { w: 0.28, style: 'white' });
+  k.doors = { z0: -0.72, z1: 0.45, y0: 0.45, y1: 1.08, w };
   return k;
 }
 
@@ -286,7 +308,8 @@ export function roadster(c, seats = 0xb9bcc2) {
   steeringWheel(k, -0.56, 1.24, -0.14);
   // Windscreen
   const a = [[-1.24, 1.08, -0.58], [1.24, 1.08, -0.58], [1.08, 1.56, -0.18], [-1.08, 1.56, -0.18]];
-  k.quad('glass', ...a, 0x6fb7e6);
+  k.shell = { open: true, zf: -0.62, zr: 1.2, y0: 1.08, y1: 1.56, w0: 1.24, w1: 1.08 };
+  k.quad('window', ...a, 0x6fb7e6);
   k.box('paint', [0, 1.57, -0.17], [2.2, 0.05, 0.06], kChrome);
   pair((s) => k.box('paint', [s * 1.16, 1.32, -0.38], [0.05, 0.64, 0.06], kChrome, { rx: 0.68, rz: s * 0.24 }));
   pair((s) => k.cyl('paint', [s * 0.56, 1.42, 1.08], 0.05, 0.5, 'x', kChrome, { seg: 8 }));
@@ -327,7 +350,8 @@ export function finned(c, seats = 0xb01622) {
   k.bevelBox('matte', [0, 1.2, 1.78], [W * 1.62, 0.16, 0.42], 0.05, 0x26272b); // folded roof
   k.box('matte', [0, 1.2, -0.6], [W * 1.62, 0.14, 0.24], seats);
   steeringWheel(k, -0.6, 1.3, -0.36);
-  k.quad('glass', [-1.3, 1.12, -0.86], [1.3, 1.12, -0.86], [1.14, 1.66, -0.5], [-1.14, 1.66, -0.5], 0xa4d2f6);
+  k.shell = { open: true, zf: -0.9, zr: 1.55, y0: 1.12, y1: 1.66, w0: 1.3, w1: 1.14 };
+  k.quad('window', [-1.3, 1.12, -0.86], [1.3, 1.12, -0.86], [1.14, 1.66, -0.5], [-1.14, 1.66, -0.5], 0xa4d2f6);
   k.box('paint', [0, 1.67, -0.49], [2.32, 0.05, 0.06], kChrome);
   pair((s) => k.box('paint', [s * 1.22, 1.39, -0.68], [0.06, 0.66, 0.06], kChrome, { rx: 0.58, rz: s * 0.27 }));
   k.box('paint', [0, 1.16, -2.0], [0.07, 0.06, 1.8], kChrome);
